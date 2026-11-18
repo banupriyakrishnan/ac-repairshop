@@ -1,0 +1,28 @@
+import { Suspense } from "react";
+
+import { EnquiryPopup } from "@/components/forms/enquiry-popup";
+import { FloatingActions } from "@/components/layout/floating-actions";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+
+/**
+ * Layout for all public pages. The "(site)" folder name is a *route group*:
+ * the brackets mean it does NOT appear in the URL. The admin dashboard will
+ * live outside this group so it gets its own layout without the public header.
+ */
+export default function SiteLayout({ children }: LayoutProps<"/">) {
+  return (
+    <>
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+      <SiteFooter />
+      {/* Spacer so the mobile bottom bar never hides the end of the footer */}
+      <div className="h-16 bg-navy lg:hidden" aria-hidden="true" />
+      <FloatingActions />
+      {/* Suspense: the popup reads the URL (usePathname) — see Phase 4 notes */}
+      <Suspense>
+        <EnquiryPopup />
+      </Suspense>
+    </>
+  );
+}
