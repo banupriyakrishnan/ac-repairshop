@@ -6,40 +6,40 @@ import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ServiceCard } from "@/components/shared/service-card";
-import { business } from "@/data/business";
 import { services, type ServiceCategory } from "@/data/services";
+import { copy } from "@/data/copy";
 
 export const metadata: Metadata = {
-  title: "AC Services – Repair, Gas Filling, Installation",
-  description: `All AC services by ${business.name}: installation, general service, gas filling, chemical cleaning, PCB, compressor, water leakage and more in Chromepet, Pallavaram & Tambaram.`,
+  title: copy.meta.servicesTitle,
+  description: copy.meta.servicesDescription,
   alternates: { canonical: "/services" },
 };
 
-const groups: { category: ServiceCategory; title: string; text: string }[] = [
-  { category: "Servicing", title: "AC Servicing & Cleaning", text: "Keep your AC cooling well and running efficiently." },
-  { category: "Repair", title: "AC Repairs", text: "Diagnosis and repair of common and complex AC problems." },
-  { category: "Installation", title: "Installation & Fitting", text: "New AC installation, shifting and stabilizer fitting." },
-];
+const categories: ServiceCategory[] = ["Servicing", "Repair", "Installation"];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Our AC Services"
-        description={`From routine servicing to compressor replacement — all at your doorstep. Inspection visit ₹${business.inspectionCharge}.`}
-        crumbs={[{ label: "Services" }]}
+        title={copy.servicesPage.title}
+        description={copy.servicesPage.description}
+        crumbs={[{ label: copy.servicesPage.crumb }]}
       >
         <CallButton />
         <WhatsAppButton />
       </PageHeader>
 
-      {groups.map((g, i) => (
-        <section key={g.category} className={i % 2 === 1 ? "bg-muted/50 py-16 lg:py-20" : "py-16 lg:py-20"}>
+      {categories.map((category, i) => (
+        <section key={category} className={i % 2 === 1 ? "bg-muted/50 py-16 lg:py-20" : "py-16 lg:py-20"}>
           <Container>
-            <SectionHeading align="left" title={g.title} description={g.text} />
+            <SectionHeading
+              align="left"
+              title={copy.servicesPage.groups[category].title}
+              description={copy.servicesPage.groups[category].text}
+            />
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {services
-                .filter((s) => s.category === g.category)
+                .filter((s) => s.category === category)
                 .map((s) => (
                   <ServiceCard key={s.slug} service={s} />
                 ))}
@@ -48,7 +48,7 @@ export default function ServicesPage() {
         </section>
       ))}
 
-      <CtaBand title="Not sure which service you need?" text="Describe the problem on a call or WhatsApp — we'll guide you." />
+      <CtaBand title={copy.servicesPage.ctaTitle} text={copy.servicesPage.ctaText} />
     </>
   );
 }

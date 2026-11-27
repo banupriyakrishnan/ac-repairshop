@@ -1,8 +1,9 @@
 import { Container } from "@/components/shared/container";
-import { CallButton } from "@/components/shared/cta-buttons";
+import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { FaqList } from "@/components/shared/faq-list";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { homeFaqs } from "@/data/faqs";
+import { copy } from "@/data/copy";
 
 export function FaqSection() {
   return (
@@ -11,11 +12,15 @@ export function FaqSection() {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="FAQ"
-            title="Frequently asked questions"
-            description="Can't find your answer? Just give us a call — we're happy to help."
+            eyebrow={copy.faqSection.eyebrow}
+            title={copy.faqSection.title}
+            description={copy.faqSection.description}
           />
-          <CallButton className="mt-8" />
+          {/* Someone with a question often prefers to type it — offer WhatsApp next to Call */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <CallButton />
+            <WhatsAppButton />
+          </div>
         </div>
         <div className="rounded-2xl border border-border bg-white px-6 shadow-sm">
           <FaqList faqs={homeFaqs} />

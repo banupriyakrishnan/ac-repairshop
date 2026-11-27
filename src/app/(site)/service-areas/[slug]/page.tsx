@@ -11,10 +11,10 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ServiceCard } from "@/components/shared/service-card";
 import { areas, getArea } from "@/data/areas";
-import { business } from "@/data/business";
 import { services } from "@/data/services";
+import { copy } from "@/data/copy";
 
-/** One file → 10 local landing pages (e.g. /service-areas/chromepet). */
+/** One file → 10 local landing pages per language (e.g. /service-areas/chromepet, /ta/service-areas/chromepet). */
 export function generateStaticParams() {
   return areas.map((a) => ({ slug: a.slug }));
 }
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/service-areas/[sl
   const area = getArea(slug);
   if (!area) return {};
   return {
-    title: `AC Service & Repair in ${area.name}`,
-    description: `Doorstep AC repair, service, gas filling and installation in ${area.name} and nearby (${area.nearby.join(", ")}). Inspection ₹${business.inspectionCharge}. Call ${business.phones.primary}.`,
+    title: copy.meta.areaTitle(area.name),
+    description: copy.meta.areaDescription(area.name, area.nearby.join(", ")),
     alternates: { canonical: `/service-areas/${area.slug}` },
   };
 }
@@ -43,17 +43,17 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
   return (
     <>
       <PageHeader
-        title={`AC Service & Repair in ${area.name}`}
+        title={copy.areaPage.title(area.name)}
         description={area.intro}
-        crumbs={[{ label: "Service Areas", href: "/service-areas" }, { label: area.name }]}
+        crumbs={[{ label: copy.areasPage.crumb, href: "/service-areas" }, { label: area.name }]}
       >
         <CallButton />
-        <WhatsAppButton message={`Hi, I need AC service in ${area.name}. Please call me back.`} />
+        <WhatsAppButton message={copy.whatsappText.area(area.name)} />
       </PageHeader>
 
       <section className="border-b border-border bg-white">
         <Container className="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-sm">
-          <span className="font-semibold">Also covering near {area.name}:</span>
+          <span className="font-semibold">{copy.areaPage.alsoNear(area.name)}</span>
           {area.nearby.map((n) => (
             <span key={n} className="flex items-center gap-1.5 text-muted-foreground">
               <MapPin className="size-4 text-primary" />
@@ -66,9 +66,9 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
       <section className="py-16 lg:py-20">
         <Container>
           <SectionHeading
-            eyebrow={`Services in ${area.name}`}
-            title={`AC services we offer in ${area.name}`}
-            description={`Inspection visit ₹${business.inspectionCharge}. The technician explains the cost before starting any work.`}
+            eyebrow={copy.areaPage.eyebrow(area.name)}
+            title={copy.areaPage.sectionTitle(area.name)}
+            description={copy.areaPage.sectionText}
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
@@ -76,7 +76,7 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
             ))}
           </div>
           <div className="mt-10 text-center">
-            <BookButton label={`Book AC Service in ${area.name}`} area={area.slug} />
+            <BookButton label={copy.areaPage.bookLabel(area.name)} area={area.slug} />
           </div>
         </Container>
       </section>
@@ -85,7 +85,7 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
 
       <section className="py-16">
         <Container>
-          <h2 className="text-2xl font-bold">Other areas we serve</h2>
+          <h2 className="text-2xl font-bold">{copy.areaPage.otherAreas}</h2>
           <ul className="mt-6 flex flex-wrap gap-2">
             {otherAreas.map((a) => (
               <li key={a.slug}>
@@ -102,7 +102,7 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
         </Container>
       </section>
 
-      <CtaBand title={`Need AC service in ${area.name}?`} />
+      <CtaBand title={copy.areaPage.ctaTitle(area.name)} />
     </>
   );
 }

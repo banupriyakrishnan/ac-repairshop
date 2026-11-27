@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CalendarCheck, Phone } from "lucide-react";
 
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
-import { business, telHref, whatsappHref } from "@/data/business";
+import { telHref, whatsappHref } from "@/data/business";
+import { copy } from "@/data/copy";
 
 /**
  * Lead-generation shortcuts that are always visible:
@@ -21,10 +22,10 @@ export function FloatingActions() {
           className="flex flex-col items-center gap-0.5 bg-cta py-2.5 text-xs font-semibold text-cta-foreground"
         >
           <Phone className="size-5" />
-          Call Now
+          {copy.common.callNow}
         </a>
         <a
-          href={whatsappHref()}
+          href={whatsappHref(copy.whatsappText.general)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center gap-0.5 bg-whatsapp py-2.5 text-xs font-semibold text-white"
@@ -37,16 +38,16 @@ export function FloatingActions() {
           className="flex flex-col items-center gap-0.5 bg-primary py-2.5 text-xs font-semibold text-primary-foreground"
         >
           <CalendarCheck className="size-5" />
-          Book Service
+          {copy.common.bookShort}
         </Link>
       </div>
 
       {/* Desktop floating WhatsApp */}
       <a
-        href={whatsappHref()}
+        href={whatsappHref(copy.whatsappText.general)}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat with ${business.name} on WhatsApp`}
+        aria-label={copy.common.whatsappAria}
         className="fixed bottom-6 right-6 z-50 hidden size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg ring-4 ring-whatsapp/20 transition-transform hover:scale-105 lg:flex"
       >
         <WhatsAppIcon className="size-7" />

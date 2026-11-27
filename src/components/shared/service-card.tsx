@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import type { Service } from "@/data/services";
+import { copy } from "@/data/copy";
 
 /** Card used in service grids (homepage, /services, area pages). */
 export function ServiceCard({ service }: { service: Service }) {
@@ -19,7 +20,7 @@ export function ServiceCard({ service }: { service: Service }) {
         {service.short}
       </p>
       <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-        Learn more
+        {copy.common.learnMore}
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
       </span>
     </Link>

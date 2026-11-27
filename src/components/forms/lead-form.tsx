@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { business } from "@/data/business";
+import { copy } from "@/data/copy";
 import {
   acTypeOptions,
   areaOptions,
@@ -83,7 +83,7 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
       }
       setServerError(res.message);
     } catch {
-      setServerError(`Something went wrong. Please call us on ${business.phones.primary}.`);
+      setServerError(copy.form.genericError);
     }
   }
 
@@ -102,17 +102,17 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
       <div className={cn("grid gap-4", isFull && "sm:grid-cols-2")}>
-        <FormField id={id("name")} label="Your name" error={err("name")}>
-          <Input id={id("name")} autoComplete="name" placeholder="e.g. Ramesh Kumar" className={fieldClass} {...a11y("name")} {...register("name")} />
+        <FormField id={id("name")} label={copy.form.name} error={err("name")}>
+          <Input id={id("name")} autoComplete="name" placeholder={copy.form.namePlaceholder} className={fieldClass} {...a11y("name")} {...register("name")} />
         </FormField>
 
-        <FormField id={id("phone")} label="Mobile number" error={err("phone")}>
+        <FormField id={id("phone")} label={copy.form.phone} error={err("phone")}>
           <Input
             id={id("phone")}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="10-digit mobile number"
+            placeholder={copy.form.phonePlaceholder}
             className={fieldClass}
             {...a11y("phone")}
             {...register("phone")}
@@ -120,20 +120,20 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
         </FormField>
 
         {isFull && (
-          <FormField id={id("email")} label="Email" optional error={err("email")} className="sm:col-span-2">
-            <Input id={id("email")} type="email" autoComplete="email" placeholder="you@example.com" className={fieldClass} {...a11y("email")} {...register("email")} />
+          <FormField id={id("email")} label={copy.form.email} optional error={err("email")} className="sm:col-span-2">
+            <Input id={id("email")} type="email" autoComplete="email" placeholder={copy.form.emailPlaceholder} className={fieldClass} {...a11y("email")} {...register("email")} />
           </FormField>
         )}
 
         {/* shadcn Select isn't a native <select>, so we connect it with <Controller> */}
-        <FormField id={id("area")} label="Your area" error={err("area")}>
+        <FormField id={id("area")} label={copy.form.area} error={err("area")}>
           <Controller
             control={control}
             name="area"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id={id("area")} className={fieldClass} onBlur={field.onBlur} {...a11y("area")}>
-                  <SelectValue placeholder="Select area" />
+                  <SelectValue placeholder={copy.form.areaPlaceholder} />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {areaOptions.map((o) => (
@@ -147,14 +147,14 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
           />
         </FormField>
 
-        <FormField id={id("service")} label="Service needed" error={err("service")}>
+        <FormField id={id("service")} label={copy.form.service} error={err("service")}>
           <Controller
             control={control}
             name="service"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger id={id("service")} className={fieldClass} onBlur={field.onBlur} {...a11y("service")}>
-                  <SelectValue placeholder="Select service" />
+                  <SelectValue placeholder={copy.form.servicePlaceholder} />
                 </SelectTrigger>
                 <SelectContent position="popper">
                   {serviceOptions.map((o) => (
@@ -170,14 +170,14 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
 
         {isFull && (
           <>
-            <FormField id={id("acType")} label="AC type" optional error={err("acType")}>
+            <FormField id={id("acType")} label={copy.form.acType} optional error={err("acType")}>
               <Controller
                 control={control}
                 name="acType"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger id={id("acType")} className={fieldClass} {...a11y("acType")}>
-                      <SelectValue placeholder="Select AC type" />
+                      <SelectValue placeholder={copy.form.acTypePlaceholder} />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {acTypeOptions.map((o) => (
@@ -191,7 +191,7 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
               />
             </FormField>
 
-            <FormField id={id("preferredDate")} label="Preferred date" optional error={err("preferredDate")}>
+            <FormField id={id("preferredDate")} label={copy.form.preferredDate} optional error={err("preferredDate")}>
               <Input
                 id={id("preferredDate")}
                 type="date"
@@ -203,14 +203,14 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
               />
             </FormField>
 
-            <FormField id={id("preferredTime")} label="Preferred time" optional error={err("preferredTime")} className="sm:col-span-2">
+            <FormField id={id("preferredTime")} label={copy.form.preferredTime} optional error={err("preferredTime")} className="sm:col-span-2">
               <Controller
                 control={control}
                 name="preferredTime"
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger id={id("preferredTime")} className={fieldClass} {...a11y("preferredTime")}>
-                      <SelectValue placeholder="Select a time slot" />
+                      <SelectValue placeholder={copy.form.timePlaceholder} />
                     </SelectTrigger>
                     <SelectContent position="popper">
                       {timeSlotOptions.map((o) => (
@@ -224,11 +224,11 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
               />
             </FormField>
 
-            <FormField id={id("message")} label="Describe the problem" optional error={err("message")} className="sm:col-span-2">
+            <FormField id={id("message")} label={copy.form.message} optional error={err("message")} className="sm:col-span-2">
               <Textarea
                 id={id("message")}
                 rows={4}
-                placeholder="e.g. AC is running but not cooling, water dripping from indoor unit…"
+                placeholder={copy.form.messagePlaceholder}
                 className="min-h-28 bg-white text-base md:text-sm"
                 {...a11y("message")}
                 {...register("message")}
@@ -253,22 +253,22 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
       <Button type="submit" variant="cta" size="xl" className="mt-1 w-full" disabled={isSubmitting}>
         {isSubmitting ? (
           <>
-            <LoaderCircle className="animate-spin" /> Sending…
+            <LoaderCircle className="animate-spin" /> {copy.form.sending}
           </>
         ) : isFull ? (
           <>
-            <Send /> Book My Service
+            <Send /> {copy.form.submitFull}
           </>
         ) : (
           <>
-            <PhoneCall /> Request a Call Back
+            <PhoneCall /> {copy.form.submitQuick}
           </>
         )}
       </Button>
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-4 shrink-0" />
-        Your details are only used to contact you about this service. Inspection ₹{business.inspectionCharge}/visit.
+        {copy.form.privacy}
       </p>
     </form>
   );

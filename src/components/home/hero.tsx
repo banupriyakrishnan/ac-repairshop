@@ -1,16 +1,10 @@
-import { CircleCheck, Phone, Snowflake } from "lucide-react";
+import { CircleCheck, Snowflake } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
 import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
-import { business, formatPhone, telHref } from "@/data/business";
+import { EmergencyLine } from "@/components/shared/emergency-line";
+import { copy } from "@/data/copy";
 import { QuickEnquiryCard } from "./quick-enquiry-card";
-
-const highlights = [
-  `₹${business.inspectionCharge} inspection visit`,
-  "Doorstep service at home or office",
-  "All major AC brands",
-  "Repair, service & installation",
-];
 
 export function Hero() {
   return (
@@ -27,45 +21,35 @@ export function Hero() {
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-medium text-sky-200">
             <Snowflake className="size-4" />
-            Local AC service in South Chennai
+            {copy.hero.badge}
           </p>
 
-          <h1 className="text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
-            AC Repair & Service in{" "}
+          <h1 className="text-4xl font-extrabold leading-[1.15] sm:text-5xl lg:text-6xl">
+            {copy.hero.titleStart}{" "}
             <span className="bg-gradient-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent">
-              Chromepet, Chitlapakkam
+              {copy.hero.titleHighlight}
             </span>{" "}
-            & Nearby
+            {copy.hero.titleEnd}
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-            Not cooling? Water leaking? Need a new AC installed? Our technicians
-            come to your doorstep, find the problem and fix it — with the cost
-            explained before any work begins.
-          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{copy.hero.lead}</p>
 
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-            {highlights.map((h) => (
+          {/* CTAs come BEFORE the highlight list so they're visible without scrolling on phones */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <CallButton />
+            <WhatsAppButton />
+          </div>
+
+          <EmergencyLine tone="dark" className="mt-5 w-fit" />
+
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {copy.hero.highlights.map((h) => (
               <li key={h} className="flex items-center gap-2.5 text-white/90">
                 <CircleCheck className="size-5 shrink-0 text-sky-300" />
                 {h}
               </li>
             ))}
           </ul>
-
-          <div className="mt-9 flex flex-wrap gap-3">
-            <CallButton />
-            <WhatsAppButton />
-          </div>
-
-          <a
-            href={telHref()}
-            className="mt-6 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"
-          >
-            <Phone className="size-4" />
-            Call us: <span className="font-semibold text-white">{formatPhone(business.phones.primary)}</span>
-            <span className="text-white/50">· {business.hours.detail}</span>
-          </a>
         </div>
 
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000">

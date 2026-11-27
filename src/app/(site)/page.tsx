@@ -10,21 +10,23 @@ import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { ContactSection } from "@/components/shared/contact-section";
 import { CtaBand } from "@/components/shared/cta-band";
-import { business } from "@/data/business";
+import { copy } from "@/data/copy";
 
 export const metadata: Metadata = {
   // `absolute` skips the "%s | Sri Sai Cooling System" template from the root layout
-  title: {
-    absolute: `AC Repair & Service in Chromepet, Chitlapakkam, Pallavaram | ${business.name}`,
-  },
-  description: `Doorstep AC repair, service, gas filling and installation in Chromepet, Chitlapakkam, Pallavaram, Tambaram & nearby. ₹${business.inspectionCharge} inspection visit. Call ${business.phones.primary}.`,
+  title: { absolute: copy.meta.homeTitle },
+  description: copy.meta.homeDescription,
   alternates: { canonical: "/" },
 };
 
 /**
  * Homepage. Section order follows the visitor's decision journey:
- * problem → solution (services) → trust → process → coverage → doubts (FAQ) → action.
- * CTAs appear at the top, middle and bottom so a visitor never has to scroll back.
+ * problem → solution (services) → trust → process → ACT → coverage → doubts (FAQ) → contact.
+ *
+ * CTA rhythm (roughly one per screen, never two button rows back to back):
+ *   Hero (Call/WhatsApp + call-back form) → Services (Book) → CTA band right after
+ *   "How it works" (the moment the visitor knows what happens next) → FAQ (Call/WhatsApp)
+ *   → Contact. The mobile bottom bar keeps Call/WhatsApp/Book one tap away throughout.
  */
 export default function HomePage() {
   return (
@@ -34,9 +36,9 @@ export default function HomePage() {
       <ServicesSection />
       <WhyChooseUs />
       <HowItWorks />
+      <CtaBand />
       <AreasSection />
       <TestimonialsSection />
-      <CtaBand />
       <FaqSection />
       <ContactSection />
     </>

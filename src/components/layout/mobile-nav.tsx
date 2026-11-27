@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { BookButton, CallButton } from "@/components/shared/cta-buttons";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { NavLinks } from "./nav-links";
 
 /** Hamburger menu that slides in from the right on phones/tablets. */
@@ -35,8 +35,10 @@ export function MobileNav() {
           <Suspense>
             <NavLinks orientation="vertical" onNavigate={() => setOpen(false)} />
           </Suspense>
+          {/* Same order as everywhere else: call first, then chat, then the form */}
           <div className="mt-auto grid gap-3">
             <CallButton showNumber className="w-full" />
+            <WhatsAppButton className="w-full" />
             <BookButton className="w-full" />
           </div>
         </div>

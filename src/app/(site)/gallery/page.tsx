@@ -6,23 +6,19 @@ import { Container } from "@/components/shared/container";
 import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
-import { business } from "@/data/business";
 import { gallery } from "@/data/gallery";
+import { copy } from "@/data/copy";
 
 export const metadata: Metadata = {
-  title: "Gallery – Our AC Work",
-  description: `Photos of AC installation, servicing and repair work by ${business.name} in Chromepet, Chitlapakkam, Pallavaram and nearby areas.`,
+  title: copy.meta.galleryTitle,
+  description: copy.meta.galleryDescription,
   alternates: { canonical: "/gallery" },
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
   return (
     <>
-      <PageHeader
-        title="Our Work"
-        description="A look at AC installations, servicing and repairs done by our team."
-        crumbs={[{ label: "Gallery" }]}
-      />
+      <PageHeader title={copy.gallery.title} description={copy.gallery.description} crumbs={[{ label: copy.gallery.crumb }]} />
 
       <Container className="py-16 lg:py-20">
         {gallery.length > 0 ? (
@@ -47,11 +43,8 @@ export default function GalleryPage() {
             <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-secondary text-primary">
               <Camera className="size-8" />
             </span>
-            <h2 className="mt-6 text-2xl font-bold">Photos coming soon</h2>
-            <p className="mt-3 text-muted-foreground">
-              We&apos;re adding photos of our recent jobs. Meanwhile, call or WhatsApp us with your AC
-              problem — we&apos;re happy to help.
-            </p>
+            <h2 className="mt-6 text-2xl font-bold">{copy.gallery.emptyTitle}</h2>
+            <p className="mt-3 text-muted-foreground">{copy.gallery.emptyText}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <CallButton />
               <WhatsAppButton />

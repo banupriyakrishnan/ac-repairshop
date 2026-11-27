@@ -9,6 +9,10 @@ export type Faq = { question: string; answer: string };
  */
 export const homeFaqs: Faq[] = [
   {
+    question: "My AC has broken down. What should I do right now?",
+    answer: `Switch the AC off at the wall to protect the compressor, then call our emergency line on ${business.phones.emergency}. Tell us what you see (no cooling, water leaking, tripping, strange noise) and we'll get a technician on the way as quickly as possible.`,
+  },
+  {
     question: "How much is the inspection charge?",
     answer: `Our technician visit and inspection charge is ₹${business.inspectionCharge} per visit. After checking your AC, the technician explains the problem and tells you the cost before starting any repair work.`,
   },

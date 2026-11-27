@@ -1,0 +1,344 @@
+import { areas } from "@/data/areas";
+import { business } from "@/data/business";
+
+/**
+ * All site text in one place (edit wording here, not in the components).
+ *
+ * Tone guide:
+ *  - Talk like a friendly local technician: "we", "you", short sentences.
+ *  - Lead with the visitor's problem, then the fix.
+ *  - Only facts the client has given us — no "best in Chennai", no invented numbers.
+ *  - Money is always ₹ with the amount from data/business.ts.
+ */
+
+const rupees = (n: number) => `₹${n}`;
+const fee = rupees(business.inspectionCharge);
+
+export const copy = {
+  meta: {
+    defaultTitle: `AC Repair & Service in Chromepet, Chitlapakkam | ${business.name}`,
+    description:
+      "Doorstep AC repair, servicing, gas filling and installation for homes and businesses in Chromepet, Chitlapakkam, Pallavaram, Tambaram and nearby areas of Chennai.",
+    homeTitle: `AC Repair & Service in Chromepet, Chitlapakkam, Pallavaram | ${business.name}`,
+    homeDescription: `Doorstep AC repair, service, gas filling and installation in Chromepet, Chitlapakkam, Pallavaram, Tambaram & nearby. ${fee} inspection visit. Call ${business.phones.primary}.`,
+    servicesTitle: "AC Services – Repair, Gas Filling, Installation",
+    servicesDescription: `All AC services by ${business.name}: installation, general service, gas filling, chemical cleaning, PCB, compressor, water leakage and more in Chromepet, Pallavaram & Tambaram.`,
+    serviceTitle: (service: string) => `${service} in Chromepet, Pallavaram & Tambaram`,
+    serviceDescription: (service: string, short: string) =>
+      `${service} at your doorstep in Chromepet, Chitlapakkam, Pallavaram, Tambaram & nearby. ${short} Inspection ${fee}. Call ${business.phones.primary}.`,
+    areasTitle: "Service Areas – AC Repair Near You in South Chennai",
+    areasDescription: (areaList: string) => `${business.name} provides doorstep AC service in ${areaList}.`,
+    areaTitle: (area: string) => `AC Service & Repair in ${area}`,
+    areaDescription: (area: string, nearby: string) =>
+      `Doorstep AC repair, service, gas filling and installation in ${area} and nearby (${nearby}). Inspection ${fee}. Call ${business.phones.primary}.`,
+    aboutTitle: "About Us",
+    aboutDescription: `${business.name} is a local AC repair and service company based in Chitlapakkam, Chennai, serving homes and businesses across South Chennai.`,
+    bookTitle: "Book AC Service Online",
+    bookDescription: `Book AC repair, service, gas filling or installation online with ${business.name}. Inspection visit ${fee}.`,
+    contactTitle: "Contact Us",
+    contactDescription: (address: string) =>
+      `Contact ${business.name}: call ${business.phones.primary}, WhatsApp or email ${business.email}. ${address}.`,
+    galleryTitle: "Gallery – Our AC Work",
+    galleryDescription: `Photos of AC installation, servicing and repair work by ${business.name} in Chromepet, Chitlapakkam, Pallavaram and nearby areas.`,
+    notFoundTitle: "Page not found",
+  },
+
+  common: {
+    callNow: "Call Now",
+    whatsapp: "WhatsApp Us",
+    bookService: "Book a Service",
+    bookNow: "Book Now",
+    bookShort: "Book",
+    callAria: `Call ${business.name}`,
+    whatsappAria: `Chat with ${business.name} on WhatsApp`,
+    emergency: "Emergency",
+    hoursLabel: "Mon – Sat",
+    hoursDetail: "Monday to Saturday",
+    learnMore: "Learn more",
+    viewDetails: "View details",
+  },
+
+
+
+  /** Pre-filled WhatsApp messages (sent to the business). */
+  whatsappText: {
+    general: `Hi ${business.name}, I need AC service. Please call me back.`,
+    service: (service: string) => `Hi, I need ${service}. Please call me back.`,
+    area: (area: string) => `Hi, I need AC service in ${area}. Please call me back.`,
+    booking: (code: string) =>
+      `Hi ${business.name}, my booking ID is ${code}. Please confirm my AC service visit.`,
+  },
+
+  topBar: {
+    inspection: `Inspection: ${fee} per visit`,
+    emergency: "AC breakdown? Call now:",
+  },
+
+  /**
+   * Emergency line wording. Urgent, but only promises what the client offers:
+   * an emergency number. No "24/7" and no arrival times unless the client confirms them.
+   */
+  emergency: {
+    label: "Emergency line",
+    title: "AC broken down? Don't sweat it out.",
+    text: "Call our emergency line right now and tell us what's wrong. The sooner you call, the sooner we're on our way.",
+    short: "AC broken down? Call our emergency line now:",
+    button: "Emergency Call",
+    callAria: `Call the ${business.name} emergency line`,
+  },
+
+  hero: {
+    badge: "Your local AC team in South Chennai",
+    titleStart: "AC Repair & Service in",
+    titleHighlight: "Chromepet, Chitlapakkam",
+    titleEnd: "& Nearby",
+    lead: "AC not cooling? Water dripping? New AC to fit? Our technician comes to your home or office, finds the real problem and tells you the cost before any work starts.",
+    highlights: [
+      `${fee} inspection visit`,
+      "We come to your home or office",
+      "All major AC brands",
+      "Repair, service & installation",
+    ],
+  },
+
+  quickEnquiry: {
+    title: "Get a Free Call Back",
+    text: "Leave your number. We'll call you back to fix a visit time.",
+  },
+
+  trust: {
+    items: [
+      { title: `${fee} Inspection`, text: "One clear charge per visit" },
+      { title: "Doorstep Service", text: "We come to you" },
+      { title: "Homes & Businesses", text: "Houses, shops & offices" },
+      { title: "Mon – Sat", text: "Book by call or WhatsApp" },
+    ],
+    brands: "Brands we service:",
+    andMore: "& more",
+  },
+
+  servicesSection: {
+    eyebrow: "Our Services",
+    title: "Complete AC care, from installation to repair",
+    description: "Whatever's wrong with your AC, our technician can check it at your place and fix it.",
+    viewAll: (count: number) => `See all ${count} services`,
+  },
+
+  why: {
+    eyebrow: "Why Choose Us",
+    title: `Why customers call ${business.shortName}`,
+    description: "Honest, no-fuss AC service from a team just down the road.",
+    reasons: [
+      { title: "Trained technicians", text: "Experienced with both home and commercial AC units." },
+      { title: "Price explained first", text: `${fee} inspection visit. You hear the repair cost before any work begins.` },
+      { title: "Local & nearby", text: `Based in Chitlapakkam, serving ${areas.length} areas across South Chennai.` },
+      { title: "All-in-one service", text: "Installation, servicing, gas filling, PCB, compressor and more — one team." },
+      { title: "Multi-brand service", text: `${business.brands.join(", ")} and other major AC brands.` },
+      { title: "Easy booking", text: "Call, WhatsApp or book online — whichever is easiest for you." },
+    ],
+  },
+
+  how: {
+    eyebrow: "How It Works",
+    title: "Cool air again in 4 simple steps",
+    steps: [
+      { title: "Book", text: "Call, WhatsApp or fill in the booking form with your AC problem." },
+      { title: "Confirm", text: "We call you back to fix a date and time that suits you." },
+      { title: "Inspect", text: `Our technician visits, checks your AC (${fee}) and explains the cost.` },
+      { title: "Fix", text: "Once you say yes, we repair or service your AC and test the cooling." },
+    ],
+  },
+
+  areasSection: {
+    eyebrow: "Service Areas",
+    title: "Doorstep AC service near you",
+    description: "We cover these areas in South Chennai. Live close by? Give us a call to check.",
+    chip: (area: string) => `AC Service in ${area}`,
+    notListed: "Don't see your area?",
+    notListedCta: "Call us to check",
+  },
+
+  testimonials: {
+    eyebrow: "Reviews",
+    title: "What our customers say",
+    stars: (n: number) => `${n} out of 5 stars`,
+    via: (source: string) => `via ${source}`,
+  },
+
+  ctaBand: {
+    title: "AC stopped cooling? Don't wait — call now.",
+    text: "Every hot hour counts. Call, WhatsApp or book online and get a technician headed to your doorstep.",
+  },
+
+  faqSection: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    description: "Can't find your answer? Call or WhatsApp us — we're happy to help.",
+  },
+
+  contactSection: {
+    eyebrow: "Contact Us",
+    title: "Get in touch",
+    phone: "Phone",
+    email: "Email",
+    address: "Address",
+    hours: "Working hours",
+    mapTitle: `Map showing ${business.name}`,
+  },
+
+  footer: {
+    popularServices: "Popular Services",
+    viewAllServices: "View all services →",
+    serviceAreas: "Service Areas",
+    quickLinks: "Quick Links",
+    contactUs: "Contact Us",
+    rights: "All rights reserved.",
+    tagline: "AC Repair & Service in Chromepet, Chitlapakkam, Pallavaram & Tambaram",
+  },
+
+  servicesPage: {
+    crumb: "Services",
+    title: "Our AC Services",
+    description: `From routine servicing to compressor replacement — all at your doorstep. Inspection visit ${fee}.`,
+    groups: {
+      Servicing: { title: "AC Servicing & Cleaning", text: "Keep your AC cooling well and running efficiently." },
+      Repair: { title: "AC Repairs", text: "Diagnosis and repair of everyday and complex AC problems." },
+      Installation: { title: "Installation & Fitting", text: "New AC installation, shifting and stabilizer fitting." },
+    },
+    ctaTitle: "Not sure which service you need?",
+    ctaText: "Tell us the problem on a call or WhatsApp — we'll guide you.",
+  },
+
+  serviceDetail: {
+    whenTitle: (service: string) => `When do you need ${service.toLowerCase()}?`,
+    whatWeDo: "What we do",
+    pricingTitle: "Pricing",
+    pricingNote: `Final cost is confirmed by the technician after inspection — before any work starts. No surprises.`,
+    inspectionStrong: `Inspection visit: ${fee}.`,
+    inspectionText: "The technician checks your AC and tells you the repair cost before starting any work.",
+    inlineCtaTitle: "Want this sorted?",
+    inlineCtaText: "Book a visit or WhatsApp us — we'll confirm a time that suits you.",
+    faqTitle: "Frequently asked questions",
+    nearYou: (service: string) => `${service} near you`,
+    bookTitle: (service: string) => `Book ${service}`,
+    bookText: "Call or WhatsApp us — we'll fix a visit time that suits you.",
+    related: "Related services",
+  },
+
+  areasPage: {
+    crumb: "Service Areas",
+    title: "AC Service Areas",
+    description: (count: number) =>
+      `Based in Chitlapakkam, we provide doorstep AC repair, service and installation across ${count} areas of South Chennai.`,
+    card: (area: string) => `AC Service in ${area}`,
+    alsoCovering: (list: string) => `Also covering ${list}.`,
+    base: "Our base:",
+    notListed: "Not on the list? Call us — we may still be able to help.",
+  },
+
+  areaPage: {
+    title: (area: string) => `AC Service & Repair in ${area}`,
+    alsoNear: (area: string) => `Also covering near ${area}:`,
+    eyebrow: (area: string) => `Services in ${area}`,
+    sectionTitle: (area: string) => `AC services we offer in ${area}`,
+    sectionText: `Inspection visit ${fee}. The technician explains the cost before starting any work.`,
+    bookLabel: (area: string) => `Book AC Service in ${area}`,
+    otherAreas: "Other areas we serve",
+    ctaTitle: (area: string) => `Need AC service in ${area}?`,
+  },
+
+  about: {
+    crumb: "About Us",
+    title: `About ${business.name}`,
+    description: "Your local AC service team in Chitlapakkam, Chennai.",
+    whoTitle: "Who we are",
+    p1: `${business.name} is an AC repair and service company based in Chitlapakkam, Chennai. We provide doorstep AC installation, servicing and repair for both homes and businesses.`,
+    p2: (brands: string) =>
+      `Our technicians handle everything from routine servicing and gas filling to PCB and compressor repairs — for ${brands} and other major brands.`,
+    p3: `We keep things simple: a ${fee} inspection visit, a clear explanation of the problem, and the cost shared with you before any work starts.`,
+    whatWeDoTitle: "What we do",
+    whatWeDo: [
+      "AC installation and shifting",
+      "General service and chemical cleaning",
+      "Gas filling and leak repair",
+      "PCB, sensor and compressor repairs",
+      "Stabilizer fitting and repair",
+      "Maintenance for homes, shops and offices",
+    ],
+    whereTitle: "Where we work",
+    where: (address: string, areaList: string) => `From our base at ${address}, we serve ${areaList}.`,
+  },
+
+  book: {
+    crumb: "Book a Service",
+    title: "Book an AC Service",
+    description: "Fill in your details and we'll call you to confirm the visit.",
+    formTitle: "Your service details",
+    formHint: "Fields marked * are required. Takes less than a minute.",
+    preferTalk: "Prefer to talk?",
+    inspection: `Inspection visit ${fee}. Repair cost explained before work starts.`,
+    workingDays: "Working days: Monday to Saturday",
+  },
+
+  contactPage: {
+    crumb: "Contact",
+    title: "Contact Us",
+    description: "Call, WhatsApp, email or drop by. For the quickest reply, call or WhatsApp.",
+    formTitle: "Request a call back",
+    formText: "Leave your details and we'll call you.",
+  },
+
+  gallery: {
+    crumb: "Gallery",
+    title: "Our Work",
+    description: "A look at AC installations, servicing and repairs done by our team.",
+    emptyTitle: "Photos coming soon",
+    emptyText:
+      "We're adding photos of our recent jobs. Meanwhile, call or WhatsApp us with your AC problem — we're happy to help.",
+  },
+
+  notFound: {
+    title: "Page not found",
+    text: "This page doesn't exist — but if your AC needs help, we're just a call away.",
+    goHome: "Go to Home",
+  },
+
+  form: {
+    name: "Your name",
+    phone: "Mobile number",
+    email: "Email",
+    area: "Your area",
+    service: "Service needed",
+    acType: "AC type",
+    preferredDate: "Preferred date",
+    preferredTime: "Preferred time",
+    message: "Describe the problem",
+    namePlaceholder: "e.g. Ramesh Kumar",
+    phonePlaceholder: "10-digit mobile number",
+    emailPlaceholder: "you@example.com",
+    areaPlaceholder: "Select area",
+    servicePlaceholder: "Select service",
+    acTypePlaceholder: "Select AC type",
+    timePlaceholder: "Select a time slot",
+    messagePlaceholder: "e.g. AC is running but not cooling, water dripping from indoor unit…",
+    sending: "Sending…",
+    submitFull: "Book My Service",
+    submitQuick: "Request a Call Back",
+    privacy: `Your details are only used to contact you about this service. Inspection ${fee}/visit.`,
+    genericError: `Something went wrong. Please call us on ${business.phones.primary}.`,
+  },
+
+  popup: {
+    trigger: "Request a Call Back",
+    title: "Get a Free Call Back",
+    text: "Leave your number — we'll call you to sort out your AC.",
+  },
+
+  success: {
+    thanks: (name: string) => `Thank you, ${name}!`,
+    received: "We've got your request. Our team will call you shortly to confirm the visit.",
+    bookingId: "Your booking ID",
+    urgent: "Need it urgently? Reach us right away:",
+    another: "Submit another request",
+  },
+};

@@ -11,19 +11,20 @@ import {
   mapsLink,
   telHref,
 } from "@/data/business";
+import { copy } from "@/data/copy";
 
 /** Contact details + Google Map. Reused on the homepage and contact page. */
 export function ContactSection() {
   const rows = [
     {
       icon: Phone,
-      label: "Phone",
+      label: copy.contactSection.phone,
       content: (
         <div className="space-y-1">
           {Object.entries(business.phones).map(([key, num]) => (
             <a key={key} href={telHref(num)} className="block font-medium hover:text-primary">
               {formatPhone(num)}
-              {key === "emergency" && <span className="ml-1 text-sm text-muted-foreground">(Emergency)</span>}
+              {key === "emergency" && <span className="ml-1 text-sm text-muted-foreground">({copy.common.emergency})</span>}
             </a>
           ))}
         </div>
@@ -31,7 +32,7 @@ export function ContactSection() {
     },
     {
       icon: Mail,
-      label: "Email",
+      label: copy.contactSection.email,
       content: (
         <a href={`mailto:${business.email}`} className="break-all font-medium hover:text-primary">
           {business.email}
@@ -40,20 +41,20 @@ export function ContactSection() {
     },
     {
       icon: MapPin,
-      label: "Address",
+      label: copy.contactSection.address,
       content: (
         <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-primary">
           {fullAddress}
         </a>
       ),
     },
-    { icon: Clock, label: "Working hours", content: <span className="font-medium">{business.hours.detail}</span> },
+    { icon: Clock, label: copy.contactSection.hours, content: <span className="font-medium">{copy.common.hoursDetail}</span> },
   ];
 
   return (
     <section id="contact" className="py-20 lg:py-24">
       <Container>
-        <SectionHeading eyebrow="Contact Us" title="Get in touch" />
+        <SectionHeading eyebrow={copy.contactSection.eyebrow} title={copy.contactSection.title} />
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
             <ul className="space-y-6">
@@ -79,7 +80,7 @@ export function ContactSection() {
             {/* Plain Google Maps embed: free, no API key needed. loading="lazy" so it
                 doesn't slow down the page until the visitor scrolls to it. */}
             <iframe
-              title={`Map showing ${business.name}`}
+              title={copy.contactSection.mapTitle}
               src={mapsEmbedSrc}
               className="h-full min-h-80 w-full"
               loading="lazy"

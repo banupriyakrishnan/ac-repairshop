@@ -6,22 +6,23 @@ import { Container } from "@/components/shared/container";
 import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
+import { fullAddress } from "@/data/business";
 import { areas } from "@/data/areas";
-import { business, fullAddress } from "@/data/business";
+import { copy } from "@/data/copy";
 
 export const metadata: Metadata = {
-  title: "Service Areas – AC Repair Near You in South Chennai",
-  description: `${business.name} provides doorstep AC service in ${areas.map((a) => a.name).join(", ")}.`,
+  title: copy.meta.areasTitle,
+  description: copy.meta.areasDescription(areas.map((a) => a.name).join(", ")),
   alternates: { canonical: "/service-areas" },
 };
 
-export default function ServiceAreasPage() {
+export default async function ServiceAreasPage() {
   return (
     <>
       <PageHeader
-        title="AC Service Areas"
-        description={`Based in Chitlapakkam, we provide doorstep AC repair, service and installation across ${areas.length} areas of South Chennai.`}
-        crumbs={[{ label: "Service Areas" }]}
+        title={copy.areasPage.title}
+        description={copy.areasPage.description(areas.length)}
+        crumbs={[{ label: copy.areasPage.crumb }]}
       >
         <CallButton />
         <WhatsAppButton />
@@ -38,17 +39,17 @@ export default function ServiceAreasPage() {
               <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-white">
                 <MapPin className="size-5" />
               </span>
-              <h2 className="mt-4 text-xl font-semibold">AC Service in {a.name}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Also covering {a.nearby.join(", ")}.</p>
+              <h2 className="mt-4 text-xl font-semibold">{copy.areasPage.card(a.name)}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{copy.areasPage.alsoCovering(a.nearby.join(", "))}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                View details <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                {copy.common.viewDetails} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
         </div>
 
         <p className="mt-12 text-center text-muted-foreground">
-          Our base: <span className="font-medium text-foreground">{fullAddress}</span>. Not in this list? Call us — we may still be able to help.
+          {copy.areasPage.base} <span className="font-medium text-foreground">{fullAddress}</span>. {copy.areasPage.notListed}
         </p>
       </Container>
 

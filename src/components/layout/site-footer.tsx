@@ -3,7 +3,6 @@ import { cacheLife } from "next/cache";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import { areas } from "@/data/areas";
 import {
   business,
   formatPhone,
@@ -11,8 +10,10 @@ import {
   mapsLink,
   telHref,
 } from "@/data/business";
-import { mainNav } from "@/data/navigation";
+import { areas } from "@/data/areas";
 import { popularServices } from "@/data/services";
+import { mainNav } from "@/data/navigation";
+import { copy } from "@/data/copy";
 import { Logo } from "./logo";
 
 /**
@@ -42,12 +43,12 @@ export function SiteFooter() {
         {/* About */}
         <div>
           <Logo variant="light" />
-          <p className="mt-4 leading-relaxed">{business.description}</p>
+          <p className="mt-4 leading-relaxed">{copy.meta.description}</p>
         </div>
 
         {/* Services */}
         <div>
-          <FooterHeading>Popular Services</FooterHeading>
+          <FooterHeading>{copy.footer.popularServices}</FooterHeading>
           <ul className="space-y-2.5">
             {popularServices.map((s) => (
               <li key={s.slug}>
@@ -58,7 +59,7 @@ export function SiteFooter() {
             ))}
             <li>
               <Link href="/services" className="font-semibold text-sky-300 hover:text-sky-200">
-                View all services →
+                {copy.footer.viewAllServices}
               </Link>
             </li>
           </ul>
@@ -66,7 +67,7 @@ export function SiteFooter() {
 
         {/* Areas + quick links */}
         <div>
-          <FooterHeading>Service Areas</FooterHeading>
+          <FooterHeading>{copy.footer.serviceAreas}</FooterHeading>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
             {areas.map((a) => (
               <li key={a.slug}>
@@ -77,7 +78,7 @@ export function SiteFooter() {
             ))}
           </ul>
           <FooterHeading>
-            <span className="mt-8 block">Quick Links</span>
+            <span className="mt-8 block">{copy.footer.quickLinks}</span>
           </FooterHeading>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
             {mainNav.map((n) => (
@@ -92,7 +93,7 @@ export function SiteFooter() {
 
         {/* Contact */}
         <div>
-          <FooterHeading>Contact Us</FooterHeading>
+          <FooterHeading>{copy.footer.contactUs}</FooterHeading>
           <ul className="space-y-4">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-sky-300" />
@@ -111,7 +112,7 @@ export function SiteFooter() {
                 </a>
                 <a href={telHref(business.phones.emergency)} className={`block ${linkClass}`}>
                   {formatPhone(business.phones.emergency)}{" "}
-                  <span className="text-xs text-sky-300">(Emergency)</span>
+                  <span className="text-xs text-sky-300">({copy.common.emergency})</span>
                 </a>
               </div>
             </li>
@@ -123,7 +124,7 @@ export function SiteFooter() {
             </li>
             <li className="flex gap-3">
               <Clock className="mt-0.5 size-5 shrink-0 text-sky-300" />
-              <span>{business.hours.detail}</span>
+              <span>{copy.common.hoursDetail}</span>
             </li>
           </ul>
         </div>
@@ -132,9 +133,9 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-2 py-5 text-xs sm:flex-row">
           <p>
-            © <CurrentYear /> {business.name}. All rights reserved.
+            © <CurrentYear /> {business.name}. {copy.footer.rights}
           </p>
-          <p>AC Repair & Service in Chromepet, Chitlapakkam, Pallavaram & Tambaram</p>
+          <p>{copy.footer.tagline}</p>
         </Container>
       </div>
     </footer>
