@@ -13,7 +13,9 @@ export const business = {
   description:
     "Doorstep AC repair, servicing, gas filling and installation for homes and businesses in Chromepet, Chitlapakkam, Pallavaram, Tambaram and nearby areas of Chennai.",
 
-  // TODO(confirm): which number is primary, which is on WhatsApp, which is emergency.
+  // primary = main service number: every Call button, header, sticky bar.
+  // emergency = shown only as the separate "Emergency line".
+  // TODO(confirm): client to confirm the exact main service number + WhatsApp number.
   phones: {
     primary: "9710709517",
     secondary: "9791585228",
@@ -47,8 +49,9 @@ export const business = {
   // From the old site's header. TODO(confirm): full list of brands serviced.
   brands: ["Samsung", "LG", "Voltas", "Panasonic"],
 
-  // Production URL — update when the domain is connected (Phase 14).
-  siteUrl: "https://www.acservicecentre.co.in",
+  // Used for canonical URLs. Switch to "https://www.acservicecentre.co.in"
+  // only AFTER that domain points to this Vercel deployment.
+  siteUrl: "https://ac-repairshop.vercel.app",
 } as const;
 
 /* ---------- Helpers for links (used by buttons everywhere) ---------- */
