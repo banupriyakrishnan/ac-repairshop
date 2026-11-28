@@ -5,6 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * `on-dark:` styles apply inside any element with class="on-dark" (hero, page
+ * banners, CTA band), so secondary buttons restyle themselves on dark backgrounds.
+ */
+@custom-variant on-dark (&:where(.on-dark *));
+
+/*
  * Design tokens.
  * shadcn/ui components read these variables, so changing a colour here
  * re-themes every button, card and input on the site.
@@ -71,7 +77,9 @@
   --input: oklch(0.88 0.015 255);
   --ring: oklch(0.62 0.2 260);
 
-  --cta: oklch(0.63 0.21 41); /* orange: "Call Now" / "Book" */
+  /* THE accent colour. Used ONLY for the primary CTA ("Book My ₹99 Inspection",
+     form submit). Never for icons, badges or decoration — that's what makes it pop. */
+  --cta: oklch(0.63 0.21 41); /* orange */
   --cta-foreground: oklch(0.99 0 0);
   --whatsapp: oklch(0.6 0.16 150);
   --navy: oklch(0.25 0.08 265); /* footer / dark sections */

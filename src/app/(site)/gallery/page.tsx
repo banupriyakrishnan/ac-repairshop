@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Camera } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { gallery } from "@/data/gallery";
@@ -46,6 +46,7 @@ export default async function GalleryPage() {
             <h2 className="mt-6 text-2xl font-bold">{copy.gallery.emptyTitle}</h2>
             <p className="mt-3 text-muted-foreground">{copy.gallery.emptyText}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <BookButton />
               <CallButton />
               <WhatsAppButton />
             </div>

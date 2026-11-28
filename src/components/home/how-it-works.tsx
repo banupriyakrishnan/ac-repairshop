@@ -23,7 +23,7 @@ export function HowItWorks() {
               <li key={title} className="relative text-center">
                 <span className="relative mx-auto flex size-16 items-center justify-center rounded-full bg-white text-primary shadow-lg ring-4 ring-secondary">
                   <Icon className="size-7" />
-                  <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-cta text-xs font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
                     {i + 1}
                   </span>
                 </span>

@@ -65,8 +65,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
         description={detail.intro}
         crumbs={[{ label: copy.servicesPage.crumb, href: "/services" }, { label: service.title }]}
       >
-        <CallButton />
         <BookButton service={service.slug} />
+        <CallButton />
       </PageHeader>
 
       <Container className="grid gap-12 py-16 lg:grid-cols-[1fr_360px] lg:py-20">
@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {detail.signs.map((s) => (
                 <li key={s} className="flex gap-3 rounded-xl border border-border bg-white p-4">
-                  <CircleAlert className="mt-0.5 size-5 shrink-0 text-cta" />
+                  <CircleAlert className="mt-0.5 size-5 shrink-0 text-primary" />
                   <span>{s}</span>
                 </li>
               ))}
@@ -192,9 +192,9 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             </a>
             <p className="text-sm text-muted-foreground">{copy.common.hoursDetail}</p>
             <div className="mt-6 grid gap-3">
+              <BookButton className="w-full" service={service.slug} />
               <CallButton className="w-full" />
               <WhatsAppButton className="w-full" message={whatsappMessage} />
-              <BookButton className="w-full" service={service.slug} />
             </div>
           </div>
           <EmergencyLine className="mt-4" />

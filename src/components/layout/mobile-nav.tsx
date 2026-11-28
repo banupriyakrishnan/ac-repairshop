@@ -37,9 +37,9 @@ export function MobileNav() {
           </Suspense>
           {/* Same order as everywhere else: call first, then chat, then the form */}
           <div className="mt-auto grid gap-3">
+            <BookButton className="w-full" />
             <CallButton showNumber className="w-full" />
             <WhatsAppButton className="w-full" />
-            <BookButton className="w-full" />
           </div>
         </div>
       </SheetContent>

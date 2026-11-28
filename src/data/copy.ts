@@ -43,6 +43,30 @@ export const copy = {
     notFoundTitle: "Page not found",
   },
 
+  /**
+   * CTA wording — verb first, first person ("My"), says what you GET.
+   * `primary` is the ONLY orange button on the site.
+   * `variants` = shortlist for the A/B test (Phase 6): the client picks 2.
+   */
+  cta: {
+    primary: `Book My ${fee} Inspection`,
+    primaryShort: `Book ${fee} Visit`, // header + sticky bar (tight space)
+    callBack: "Get My Call Back", // quick form submit
+    orCall: "or call",
+    variants: [
+      `Book My ${fee} Inspection`,
+      "Get My Call Back",
+      `Get My AC Checked for ${fee}`,
+      "Send a Technician to My Home",
+      `Fix My AC – Book ${fee} Visit`,
+      "Tell Me the Cost First",
+      `Book My ${fee} AC Check-Up`,
+      "Call Me Back About My AC",
+      "Get My AC Cooling Again",
+      "Book My Doorstep Visit",
+    ],
+  },
+
   common: {
     callNow: "Call Now",
     whatsapp: "WhatsApp Us",
@@ -64,7 +88,10 @@ export const copy = {
   whatsappText: {
     general: `Hi ${business.name}, I need AC service. Please call me back.`,
     service: (service: string) => `Hi, I need ${service}. Please call me back.`,
-    area: (area: string) => `Hi, I need AC service in ${area}. Please call me back.`,
+    area: (area: string) => `Hi, I need AC service at ${area}. Please call me back.`,
+    /** Sticky bar on pages where we don't know the area: invites them to type it. */
+    askArea: `Hi ${business.name}, I need AC service. My area is: `,
+    serviceAskArea: (service: string) => `Hi, I need ${service}. My area is: `,
     booking: (code: string) =>
       `Hi ${business.name}, my booking ID is ${code}. Please confirm my AC service visit.`,
   },
@@ -174,8 +201,14 @@ export const copy = {
   },
 
   ctaBand: {
-    title: "AC stopped cooling? Don't wait — call now.",
-    text: "Every hot hour counts. Call, WhatsApp or book online and get a technician headed to your doorstep.",
+    title: "AC stopped cooling? Don't wait.",
+    text: `Book a ${fee} inspection now. The technician tells you the exact cost before any work starts.`,
+  },
+
+  /** Last CTA on the homepage, after the FAQ. */
+  finalCta: {
+    title: "Ready for cool air again?",
+    text: `${fee} doorstep inspection · Cost told before any work · Mon – Sat`,
   },
 
   faqSection: {
@@ -250,7 +283,7 @@ export const copy = {
     eyebrow: (area: string) => `Services in ${area}`,
     sectionTitle: (area: string) => `AC services we offer in ${area}`,
     sectionText: `Inspection visit ${fee}. The technician explains the cost before starting any work.`,
-    bookLabel: (area: string) => `Book AC Service in ${area}`,
+    bookLabel: (area: string) => `Book My ${fee} Visit in ${area}`,
     otherAreas: "Other areas we serve",
     ctaTitle: (area: string) => `Need AC service in ${area}?`,
   },
@@ -330,14 +363,14 @@ export const copy = {
     timePlaceholder: "Select a time slot",
     messagePlaceholder: "e.g. AC is running but not cooling, water dripping from indoor unit…",
     sending: "Sending…",
-    submitFull: "Book My Service",
-    submitQuick: "Request a Call Back",
+    submitFull: `Book My ${fee} Inspection`,
+    submitQuick: "Get My Call Back",
     privacy: `Your details are only used to contact you about this service. Inspection ${fee}/visit.`,
     genericError: `Something went wrong. Please call us on ${business.phones.primary}.`,
   },
 
   popup: {
-    trigger: "Request a Call Back",
+    trigger: "Get My Call Back",
     title: "Get a Free Call Back",
     text: "Leave your number — we'll call you to sort out your AC.",
   },

@@ -25,7 +25,7 @@ export function ServicesSection() {
         </div>
         {/* Visitor has just found their problem in the grid — offer booking right here */}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <BookButton />
+          <BookButton href="#book" />
           <Button asChild variant="outline" size="xl">
             <Link href="/services">
               {copy.servicesSection.viewAll(services.length)}

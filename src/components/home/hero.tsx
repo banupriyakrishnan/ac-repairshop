@@ -1,8 +1,8 @@
-import { CircleCheck, Siren, Snowflake } from "lucide-react";
+import { CircleCheck, Snowflake } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
-import { business, formatPhone, telHref } from "@/data/business";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { EmergencyLink } from "@/components/shared/emergency-line";
 import { copy } from "@/data/copy";
 import { HeroPhoto } from "./hero-photo";
 import { QuickEnquiryCard } from "./quick-enquiry-card";
@@ -10,8 +10,8 @@ import { TrustHint } from "./trust-hint";
 
 /**
  * Hero — must pass the 5-second test on a 375px phone WITHOUT scrolling:
- *   what + for whom (H1) → proof (3 points + trust hint) → what next (Call / WhatsApp)
- *   → emergency line. Photo and form come after, below the fold on phones.
+ *   what + for whom (H1) → proof (3 points + trust hint) → what next (Book = primary,
+ *   Call / WhatsApp = secondary) → emergency line. Photo and form come after, below the fold on phones.
  *
  * The text column has no entrance animation on purpose: fading the H1 in
  * delays the Largest Contentful Paint.
@@ -20,7 +20,7 @@ export function Hero() {
   const h = copy.hero;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section className="on-dark relative isolate overflow-hidden bg-navy text-white">
       {/* Decorative background: soft blue glows + faint snowflakes */}
       <div
         aria-hidden="true"
@@ -57,30 +57,21 @@ export function Hero() {
 
           <TrustHint className="mt-4" />
 
-          {/* Primary (Call, solid orange) + secondary (WhatsApp, outline) — side by side even at 375px */}
+          {/* Primary CTA (the only orange button) scrolls to the call-back form;
+              Call / WhatsApp sit below as calm secondary options. */}
           <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-7 sm:flex sm:flex-wrap">
+            <BookButton href="#book" className="col-span-2 w-full sm:w-auto" />
             <CallButton className="w-full px-3 sm:w-auto sm:px-6" />
-            <WhatsAppButton tone="ghost-dark" message={h.whatsappMessage} className="w-full px-3 sm:w-auto sm:px-6" />
+            <WhatsAppButton message={h.whatsappMessage} className="w-full px-3 sm:w-auto sm:px-6" />
           </div>
 
-          {/* Emergency number kept, but as a quiet text link so it doesn't split clicks with the main CTA */}
-          <a
-            href={telHref(business.phones.emergency)}
-            aria-label={copy.emergency.callAria}
-            className="mt-2 inline-flex min-h-12 items-center gap-2 text-sm text-white/75 hover:text-white"
-          >
-            <Siren aria-hidden="true" className="size-4 shrink-0 text-orange-300" />
-            <span className="sm:hidden">{h.emergencyLabelShort}</span>
-            <span className="hidden sm:inline">{h.emergencyLabel}</span>
-            <span className="whitespace-nowrap font-bold text-white underline underline-offset-4">
-              {formatPhone(business.phones.emergency)}
-            </span>
-          </a>
+          <EmergencyLink className="mt-2" />
 
           <HeroPhoto className="mt-6" />
         </div>
 
-        <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000">
+        {/* id="book": every "Book My ₹99 Inspection" button on the homepage scrolls here */}
+        <div id="book" className="animate-in fade-in slide-in-from-bottom-6 scroll-mt-24 duration-1000">
           <QuickEnquiryCard />
         </div>
       </Container>

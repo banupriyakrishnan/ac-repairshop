@@ -5,12 +5,15 @@ import { usePathname } from "next/navigation";
 import { PhoneCall } from "lucide-react";
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { copy } from "@/data/copy";
 import { LeadForm } from "./lead-form";
 
 const AUTO_OPEN_DELAY_MS = 30_000; // 30 seconds
 const SEEN_KEY = "ssc-enquiry-popup-seen";
 // Pages that already have a full form — no popup there.
 const NO_AUTO_POPUP = ["/book-service", "/contact"];
+// Pages where a form is already on screen — the floating trigger would only cover it.
+const NO_TRIGGER = ["/", "/book-service", "/contact"];
 
 /** sessionStorage can throw (private mode, blocked storage) — never let it break the page. */
 function safeGet(key: string) {
@@ -54,20 +57,22 @@ export function EnquiryPopup() {
   return (
     <>
       {/* Desktop trigger (mobile users have the bottom bar instead) */}
-      <button
-        type="button"
-        onClick={() => handleOpenChange(true)}
-        className="fixed bottom-24 right-6 z-40 hidden items-center gap-2 rounded-full bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground shadow-lg transition-transform hover:scale-105 lg:flex"
-      >
-        <PhoneCall className="size-4" />
-        Request a Call Back
-      </button>
+      {!NO_TRIGGER.includes(pathname) && (
+        <button
+          type="button"
+          onClick={() => handleOpenChange(true)}
+          className="fixed bottom-24 right-6 z-40 hidden items-center gap-2 rounded-full bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground shadow-lg transition-transform hover:scale-105 lg:flex"
+        >
+          <PhoneCall className="size-4" />
+          {copy.popup.trigger}
+        </button>
+      )}
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-2xl">Get a Free Call Back</DialogTitle>
-            <DialogDescription>Leave your number — we&apos;ll call you to fix your AC.</DialogDescription>
+            <DialogTitle className="text-2xl">{copy.popup.title}</DialogTitle>
+            <DialogDescription>{copy.popup.text}</DialogDescription>
           </DialogHeader>
           <LeadForm variant="quick" source="popup" />
         </DialogContent>

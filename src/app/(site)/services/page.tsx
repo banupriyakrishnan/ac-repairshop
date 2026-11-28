@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -25,6 +25,7 @@ export default async function ServicesPage() {
         description={copy.servicesPage.description}
         crumbs={[{ label: copy.servicesPage.crumb }]}
       >
+        <BookButton />
         <CallButton />
         <WhatsAppButton />
       </PageHeader>

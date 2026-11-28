@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { fullAddress } from "@/data/business";
@@ -24,6 +24,7 @@ export default async function ServiceAreasPage() {
         description={copy.areasPage.description(areas.length)}
         crumbs={[{ label: copy.areasPage.crumb }]}
       >
+        <BookButton />
         <CallButton />
         <WhatsAppButton />
       </PageHeader>

@@ -4,7 +4,7 @@ import { CircleCheck, MapPin } from "lucide-react";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHeader } from "@/components/shared/page-header";
 import { business, fullAddress } from "@/data/business";
@@ -30,6 +30,7 @@ export default async function AboutPage() {
           <p>{copy.about.p2(business.brands.join(", "))}</p>
           <p>{copy.about.p3}</p>
           <div className="flex flex-wrap gap-3 pt-2">
+            <BookButton />
             <CallButton />
             <WhatsAppButton />
           </div>

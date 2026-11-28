@@ -23,7 +23,7 @@ export function PageHeader({
   const all: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs];
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white">
+    <section className="on-dark relative isolate overflow-hidden bg-navy text-white">
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(50%_80%_at_10%_0%,oklch(0.55_0.2_260/0.5),transparent),radial-gradient(40%_60%_at_100%_100%,oklch(0.7_0.14_230/0.3),transparent)]"

@@ -1,5 +1,5 @@
 import { Container } from "@/components/shared/container";
-import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
+import { BookButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { FaqList } from "@/components/shared/faq-list";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { homeFaqs } from "@/data/faqs";
@@ -16,9 +16,9 @@ export function FaqSection() {
             title={copy.faqSection.title}
             description={copy.faqSection.description}
           />
-          {/* Someone with a question often prefers to type it — offer WhatsApp next to Call */}
+          {/* Someone with a question often prefers to type it — offer WhatsApp next to the primary CTA */}
           <div className="mt-8 flex flex-wrap gap-3">
-            <CallButton />
+            <BookButton href="#book" />
             <WhatsAppButton />
           </div>
         </div>

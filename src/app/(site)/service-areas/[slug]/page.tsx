@@ -47,6 +47,7 @@ export default async function AreaPage({ params }: PageProps<"/service-areas/[sl
         description={area.intro}
         crumbs={[{ label: copy.areasPage.crumb, href: "/service-areas" }, { label: area.name }]}
       >
+        <BookButton area={area.slug} />
         <CallButton />
         <WhatsAppButton message={copy.whatsappText.area(area.name)} />
       </PageHeader>

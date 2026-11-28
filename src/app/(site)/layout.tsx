@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { EnquiryPopup } from "@/components/forms/enquiry-popup";
-import { FloatingActions } from "@/components/layout/floating-actions";
+import { FloatingActions, FloatingActionsFallback, MobileBarSpacer } from "@/components/layout/floating-actions";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
@@ -17,8 +17,11 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <main className="flex-1">{children}</main>
       <SiteFooter />
       {/* Spacer so the mobile bottom bar never hides the end of the footer */}
-      <div className="h-16 bg-navy lg:hidden" aria-hidden="true" />
-      <FloatingActions />
+      <MobileBarSpacer />
+      {/* Suspense: the bar reads the URL to tailor WhatsApp/Book links */}
+      <Suspense fallback={<FloatingActionsFallback />}>
+        <FloatingActions />
+      </Suspense>
       {/* Suspense: the popup reads the URL (usePathname) — see Phase 4 notes */}
       <Suspense>
         <EnquiryPopup />

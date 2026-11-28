@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { Container } from "@/components/shared/container";
 import { BookButton, CallButton } from "@/components/shared/cta-buttons";
+import { copy } from "@/data/copy";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks, NavLinksFallback } from "./nav-links";
@@ -27,7 +28,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <CallButton size="lg" showNumber className="hidden h-10 px-4 sm:inline-flex" />
-            <BookButton size="lg" label="Book Now" className="hidden h-10 px-4 lg:inline-flex" />
+            <BookButton size="lg" label={copy.cta.primaryShort} className="hidden h-10 px-4 lg:inline-flex" />
             <div className="lg:hidden">
               <MobileNav />
             </div>

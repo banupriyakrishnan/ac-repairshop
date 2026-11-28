@@ -10,6 +10,7 @@ import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { ContactSection } from "@/components/shared/contact-section";
 import { CtaBand } from "@/components/shared/cta-band";
+import { InlineCta } from "@/components/shared/cta-buttons";
 import { copy } from "@/data/copy";
 
 export const metadata: Metadata = {
@@ -21,12 +22,14 @@ export const metadata: Metadata = {
 
 /**
  * Homepage. Section order follows the visitor's decision journey:
- * problem → solution (services) → trust → process → ACT → coverage → doubts (FAQ) → contact.
+ * problem + offer (hero) → what we fix → proof → process → coverage → doubts → contact.
  *
- * CTA rhythm (roughly one per screen, never two button rows back to back):
- *   Hero (Call/WhatsApp + call-back form) → Services (Book) → CTA band right after
- *   "How it works" (the moment the visitor knows what happens next) → FAQ (Call/WhatsApp)
- *   → Contact. The mobile bottom bar keeps Call/WhatsApp/Book one tap away throughout.
+ * PRIMARY CTA ("Book My ₹99 Inspection", the only orange button) appears:
+ *   1. in the hero                     2. after the services grid
+ *   3. right after the proof           4. after "How it works" (CTA band)
+ *   5. after the FAQ (final CTA band)  + the mobile sticky bar on every screen.
+ * On this page every Book button scrolls to the hero form (#book) instead of
+ * sending the visitor to another page.
  */
 export default function HomePage() {
   return (
@@ -35,11 +38,13 @@ export default function HomePage() {
       <TrustStrip />
       <ServicesSection />
       <WhyChooseUs />
-      <HowItWorks />
-      <CtaBand />
-      <AreasSection />
       <TestimonialsSection />
+      <InlineCta href="#book" className="pb-16" />
+      <HowItWorks />
+      <CtaBand bookHref="#book" />
+      <AreasSection />
       <FaqSection />
+      <CtaBand title={copy.finalCta.title} text={copy.finalCta.text} bookHref="#book" />
       <ContactSection />
     </>
   );
