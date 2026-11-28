@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { business, formatPhone, telHref, whatsappHref } from "@/data/business";
 import { copy } from "@/data/copy";
+import { cn } from "@/lib/utils";
 
 type Size = "default" | "lg" | "xl";
 
@@ -38,16 +39,28 @@ export function CallButton({
 export function WhatsAppButton({
   size = "xl",
   message,
+  tone = "solid",
   className,
 }: {
   size?: Size;
   message?: string;
+  /** "ghost-dark" = secondary style on dark backgrounds, so it doesn't compete with the primary Call button. */
+  tone?: "solid" | "ghost-dark";
   className?: string;
 }) {
+  const ghost = tone === "ghost-dark";
   return (
-    <Button asChild variant="whatsapp" size={size} className={className}>
+    <Button
+      asChild
+      variant={ghost ? "outline" : "whatsapp"}
+      size={size}
+      className={cn(
+        ghost && "border-white/40 bg-white/5 font-semibold text-white hover:bg-white/15 hover:text-white",
+        className,
+      )}
+    >
       <a href={whatsappHref(message ?? copy.whatsappText.general)} target="_blank" rel="noopener noreferrer">
-        <WhatsAppIcon className="size-5" />
+        <WhatsAppIcon className={cn("size-5", ghost && "text-[#25D366]")} />
         {copy.common.whatsapp}
       </a>
     </Button>

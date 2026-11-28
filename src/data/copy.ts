@@ -87,18 +87,26 @@ export const copy = {
     callAria: `Call the ${business.name} emergency line`,
   },
 
+  /**
+   * H1 formula: [desired outcome] for [target customer] without [main pain].
+   * Chosen option #4 (Phase 1). Keep both area names in the H1 for local SEO.
+   */
   hero: {
-    badge: "Your local AC team in South Chennai",
-    titleStart: "AC Repair & Service in",
-    titleHighlight: "Chromepet, Chitlapakkam",
-    titleEnd: "& Nearby",
-    lead: "AC not cooling? Water dripping? New AC to fit? Our technician comes to your home or office, finds the real problem and tells you the cost before any work starts.",
-    highlights: [
-      `${fee} inspection visit`,
-      "We come to your home or office",
-      "All major AC brands",
-      "Repair, service & installation",
+    badge: `Doorstep AC service in ${areas.length} South Chennai areas`,
+    titleQuestion: "AC not cooling?",
+    titleStart: "Get it fixed at home in",
+    titleHighlight: "Chromepet & Chitlapakkam",
+    titleEnd: "with no hidden charges.",
+    /** The 3 proof points under the H1 (only claims the client has published). */
+    proof: [
+      `${fee} doorstep inspection`,
+      "Cost told before any work starts",
+      // Short so it stays on one line at 375px; brand names are listed in the trust strip below.
+      "All major AC brands serviced",
     ],
+    emergencyLabel: "AC broken down? Emergency line:",
+    emergencyLabelShort: "Emergency line:",
+    whatsappMessage: `Hi ${business.name}, my AC is not cooling. Please call me back.`,
   },
 
   quickEnquiry: {
