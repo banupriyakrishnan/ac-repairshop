@@ -59,7 +59,7 @@ export function FloatingActionsFallback() {
   return <FloatingActionsView whatsapp={whatsappHref(copy.whatsappText.askArea)} bookHref="/book-service" />;
 }
 
-function FloatingActionsView({ whatsapp, bookHref }: { whatsapp: string; bookHref: string }) {
+export function FloatingActionsView({ whatsapp, bookHref }: { whatsapp: string; bookHref: string }) {
   return (
     <>
       <nav

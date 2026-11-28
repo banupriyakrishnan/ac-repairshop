@@ -10,16 +10,20 @@ import { cn } from "@/lib/utils";
  */
 export function Logo({
   variant = "dark",
+  link = true,
   className,
 }: {
   variant?: "dark" | "light";
+  /** false on landing pages: the logo must not lead visitors away from the offer */
+  link?: boolean;
   className?: string;
 }) {
+  const Wrapper = link ? Link : "div";
   return (
-    <Link
+    <Wrapper
       href="/"
       className={cn("flex items-center gap-2.5", className)}
-      aria-label={`${business.name} – Home`}
+      aria-label={link ? `${business.name} – Home` : business.name}
     >
       <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
         <Snowflake className="size-6" />
@@ -42,6 +46,6 @@ export function Logo({
           Cooling System
         </span>
       </span>
-    </Link>
+    </Wrapper>
   );
 }

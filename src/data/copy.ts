@@ -227,6 +227,28 @@ export const copy = {
     text: `For ${fee}, a technician checks it at your place and tells you the exact cost before any work starts.`,
   },
 
+  /**
+   * Google Ads landing page /lp/ac-repair (A/B test: only the H1 differs, see src/data/ab-tests.ts).
+   * Same promises as the homepage, nothing new claimed.
+   */
+  lp: {
+    metaTitle: `AC Repair at Home in Chromepet & Chitlapakkam – ${fee} Inspection`,
+    metaDescription: `Doorstep AC repair in Chromepet, Chitlapakkam & nearby. ${fee} inspection, exact cost told before any work starts. All major brands.`,
+    eyebrow: "Doorstep AC repair · Chromepet, Chitlapakkam & nearby",
+    formTitle: `Get your AC checked for ${fee}`,
+    formText: "Leave your number. We call you back to fix a time. Nothing is booked until you agree.",
+    benefitsTitle: "What you get",
+    stepsTitle: "3 steps to cool air",
+    steps: [
+      { title: "Tell us the problem", text: "Leave your number above, call or WhatsApp. We call you back to fix a time." },
+      { title: `${fee} check at your place`, text: "The technician finds the fault and tells you the exact cost." },
+      { title: "You decide, then we fix it", text: "Only after your yes. Then we test the cooling with you." },
+    ],
+    faqTitle: "Quick answers",
+    finalTitle: `Book your ${fee} inspection`,
+    finalText: "Leave your number and we'll call you back, or call us right now.",
+  },
+
   /** Seasonal offer strip (src/data/offer.ts): states the real end date, no countdown. */
   offer: {
     ends: (date: string) => `Ends ${date}.`,

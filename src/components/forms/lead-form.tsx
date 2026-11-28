@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { copy } from "@/data/copy";
+import { trackGenerateLead } from "@/lib/analytics";
 import { getTracking, markLeadSubmitted } from "@/lib/tracking";
 import {
   acTypeOptions,
@@ -37,6 +38,10 @@ type Props = {
   defaultArea?: string;
   /** Called right before going to /thank-you (e.g. to close a pop-up). */
   onComplete?: () => void;
+  /** Prefix for element ids; set it when the same `source` appears twice on one page. */
+  idPrefix?: string;
+  /** A/B variant shown on this page (landing page); otherwise read from the cookie. */
+  abVariant?: string;
 };
 
 export const thankYouHref = (leadCode: string) => `/thank-you?ref=${encodeURIComponent(leadCode)}`;
@@ -50,7 +55,15 @@ export const thankYouHref = (leadCode: string) => `/thank-you?ref=${encodeURICom
  * Safety nets: honeypot field, button disabled + re-entry guard while sending
  * ("Sending…"), inline errors that keep everything the visitor typed.
  */
-export function LeadForm({ variant = "full", source, defaultService = "", defaultArea = "", onComplete }: Props) {
+export function LeadForm({
+  variant = "full",
+  source,
+  defaultService = "",
+  defaultArea = "",
+  onComplete,
+  idPrefix = source,
+  abVariant,
+}: Props) {
   const router = useRouter();
   const [saved, setSaved] = useState<SavedLead | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -93,9 +106,11 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
     sending.current = true;
     setServerError(null);
     try {
-      const res = await submitLead({ ...values, tracking: getTracking() }); // ← Server Action (POST)
+      const tracking = getTracking({ variant: abVariant });
+      const res = await submitLead({ ...values, tracking }); // ← Server Action (POST)
       if (res.ok) {
         markLeadSubmitted();
+        trackGenerateLead({ source, variant: tracking.variant, service: values.service });
         if (variant === "quick") {
           setSaved({ leadCode: res.leadCode, token: res.token, name: values.name, service: values.service });
         } else {
@@ -116,16 +131,16 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
   }
 
   if (saved) {
-    return <LeadDetailsStep lead={saved} idPrefix={source} onDone={() => finish(saved.leadCode)} />;
+    return <LeadDetailsStep lead={saved} idPrefix={idPrefix} onDone={() => finish(saved.leadCode)} />;
   }
 
   const isFull = variant === "full";
   const err = (name: keyof LeadInput) => errors[name]?.message;
   const a11y = (name: keyof LeadInput) => ({
     "aria-invalid": !!errors[name],
-    "aria-describedby": errors[name] ? `${source}-${name}-error` : undefined,
+    "aria-describedby": errors[name] ? `${idPrefix}-${name}-error` : undefined,
   });
-  const id = (name: string) => `${source}-${name}`; // unique ids even with 2 forms on one page
+  const id = (name: string) => `${idPrefix}-${name}`; // unique ids even with 2 forms on one page
 
   return (
     <form onSubmit={(e) => handleSubmit(onSubmit)(e)} noValidate className="grid gap-4">

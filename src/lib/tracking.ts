@@ -4,8 +4,8 @@
  * captureFirstTouch() runs once when a visit starts (see <FirstTouch /> in the layout)
  * and remembers, for this browser tab session:
  *   landing page, external referrer, utm_* params and gclid (Google Ads click ID).
- * getTracking() is called when a form is submitted and adds the current page and
- * the A/B variant (Phase 6 sets the "ab_variant" cookie).
+ * getTracking() is called when a form is submitted and adds the current page and,
+ * on the A/B-tested landing page only, the variant that page showed.
  */
 import type { Tracking } from "@/lib/validations/lead";
 
@@ -39,15 +39,16 @@ export function captureFirstTouch() {
   }
 }
 
-function cookie(name: string) {
-  return document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1];
-}
-
-export function getTracking(): Tracking {
+/**
+ * `variant` is passed ONLY by the A/B landing page (it knows which headline it rendered).
+ * Leads from other pages carry no variant, so test results stay clean even if the
+ * visitor saw the landing page earlier.
+ */
+export function getTracking(overrides: { variant?: string } = {}): Tracking {
   return {
     ...read(),
     page: clip(window.location.pathname, 200),
-    variant: clip(cookie("ab_variant"), 20),
+    variant: clip(overrides.variant, 20),
   };
 }
 
