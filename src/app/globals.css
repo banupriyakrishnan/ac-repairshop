@@ -7,8 +7,10 @@
 /*
  * `on-dark:` styles apply inside any element with class="on-dark" (hero, page
  * banners, CTA band), so secondary buttons restyle themselves on dark backgrounds.
+ * A white card INSIDE a dark section (e.g. the hero form) adds class="on-light"
+ * to switch its contents back to normal.
  */
-@custom-variant on-dark (&:where(.on-dark *));
+@custom-variant on-dark (&:where(.on-dark *):not(:where(.on-light, .on-light *)));
 
 /*
  * Design tokens.

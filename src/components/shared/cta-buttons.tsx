@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { business, formatPhone, telHref, whatsappHref } from "@/data/business";
 import { copy } from "@/data/copy";
 import { cn } from "@/lib/utils";
+import { RatingNote } from "./rating";
 
 type Size = "default" | "lg" | "xl";
 
@@ -101,6 +102,7 @@ export function InlineCta({ href, className }: { href?: string; className?: stri
   return (
     <div className={cn("flex flex-col items-center gap-2 text-center", className)}>
       <BookButton href={href} />
+      <RatingNote />
       <p className="text-sm text-muted-foreground on-dark:text-white/75">
         {copy.cta.orCall}{" "}
         <a

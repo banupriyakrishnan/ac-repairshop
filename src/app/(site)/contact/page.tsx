@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { LeadForm } from "@/components/forms/lead-form";
+import { FormProof } from "@/components/shared/form-proof";
 import { Container } from "@/components/shared/container";
 import { ContactSection } from "@/components/shared/contact-section";
 import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
@@ -29,6 +30,7 @@ export default async function ContactPage() {
           <h2 className="text-2xl font-bold">{copy.contactPage.formTitle}</h2>
           <p className="mb-6 mt-1 text-muted-foreground">{copy.contactPage.formText}</p>
           <LeadForm variant="quick" source="contact" />
+          <FormProof className="mt-6 border-t border-border pt-6" />
         </div>
       </Container>
 

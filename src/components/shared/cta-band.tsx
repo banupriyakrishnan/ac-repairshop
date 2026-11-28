@@ -1,6 +1,7 @@
 import { Container } from "@/components/shared/container";
 import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { EmergencyLink } from "@/components/shared/emergency-line";
+import { RatingNote } from "@/components/shared/rating";
 import { copy } from "@/data/copy";
 
 /**
@@ -24,7 +25,8 @@ export function CtaBand({ title, text, bookHref }: { title?: string; text?: stri
             <CallButton className="w-full px-3 sm:w-auto sm:px-6" />
             <WhatsAppButton className="w-full px-3 sm:w-auto sm:px-6" />
           </div>
-          <EmergencyLink className="relative mt-4" />
+          <RatingNote className="relative mt-4 flex w-full" />
+          <EmergencyLink className="relative mt-2" />
         </div>
       </Container>
     </section>

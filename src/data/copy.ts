@@ -141,13 +141,9 @@ export const copy = {
     text: "Leave your number. We'll call you back to fix a visit time.",
   },
 
+  /** Trust bar under the hero. The figures themselves live in src/data/trust.ts. */
   trust: {
-    items: [
-      { title: `${fee} Inspection`, text: "One clear charge per visit" },
-      { title: "Doorstep Service", text: "We come to you" },
-      { title: "Homes & Businesses", text: "Houses, shops & offices" },
-      { title: "Mon – Sat", text: "Book by call or WhatsApp" },
-    ],
+    label: "Why customers trust us",
     brands: "Brands we service:",
     andMore: "& more",
   },
@@ -195,9 +191,16 @@ export const copy = {
 
   testimonials: {
     eyebrow: "Reviews",
-    title: "What our customers say",
-    stars: (n: number) => `${n} out of 5 stars`,
-    via: (source: string) => `via ${source}`,
+    title: "What customers in South Chennai say",
+    via: (source: string) => `Review on ${source}`,
+    readAll: "Read all our reviews on Google",
+  },
+
+  recentJobs: {
+    eyebrow: "Recent jobs",
+    title: "Real ACs we've fixed, before and after",
+    before: "Before",
+    after: "After",
   },
 
   ctaBand: {

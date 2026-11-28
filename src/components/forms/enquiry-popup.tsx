@@ -6,6 +6,7 @@ import { PhoneCall } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { RatingNote } from "@/components/shared/rating";
 import { copy } from "@/data/copy";
 import { hasSubmittedLead } from "@/lib/tracking";
 import { LeadForm } from "./lead-form";
@@ -89,6 +90,7 @@ export function EnquiryPopup() {
             <DialogTitle className="text-2xl">{isExit ? copy.exitIntent.title : copy.popup.title}</DialogTitle>
             <DialogDescription>{isExit ? copy.exitIntent.text : copy.popup.text}</DialogDescription>
           </DialogHeader>
+          <RatingNote className="justify-start" />
           {mode && <LeadForm variant="quick" source={isExit ? "exit-intent" : "popup"} onComplete={close} />}
           {isExit && (
             <Button variant="ghost" className="min-h-12 text-muted-foreground" onClick={close}>

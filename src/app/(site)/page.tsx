@@ -6,7 +6,8 @@ import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { ServicesSection } from "@/components/home/services-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
-import { TrustStrip } from "@/components/home/trust-strip";
+import { TrustBar } from "@/components/home/trust-bar";
+import { RecentJobs } from "@/components/home/recent-jobs";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { ContactSection } from "@/components/shared/contact-section";
 import { CtaBand } from "@/components/shared/cta-band";
@@ -22,7 +23,8 @@ export const metadata: Metadata = {
 
 /**
  * Homepage. Section order follows the visitor's decision journey:
- * problem + offer (hero) → what we fix → proof → process → coverage → doubts → contact.
+ * problem + offer (hero) → trust bar → what we fix → proof (why us, reviews, job photos)
+ * → process → coverage → doubts → contact.
  *
  * PRIMARY CTA ("Book My ₹99 Inspection", the only orange button) appears:
  *   1. in the hero                     2. after the services grid
@@ -35,10 +37,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
+      <TrustBar />
       <ServicesSection />
       <WhyChooseUs />
       <TestimonialsSection />
+      <RecentJobs />
       <InlineCta href="#book" className="pb-16" />
       <HowItWorks />
       <CtaBand bookHref="#book" />

@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 
+import { DevTodo } from "@/components/shared/dev-todo";
 import { trustHintParts } from "@/data/trust";
 import { cn } from "@/lib/utils";
 
@@ -12,11 +13,10 @@ export function TrustHint({ className }: { className?: string }) {
   const parts = trustHintParts();
 
   if (parts.length === 0) {
-    if (process.env.NODE_ENV !== "development") return null;
     return (
-      <p className={cn("rounded-lg border border-dashed border-amber-300/60 px-3 py-1.5 text-xs text-amber-200", className)}>
-        TODO: trust hint (Google rating · years · ACs serviced) — fill in src/data/trust.ts
-      </p>
+      <DevTodo tone="dark" className={className}>
+        trust hint (Google rating · years · ACs serviced) — fill in src/data/trust.ts
+      </DevTodo>
     );
   }
 

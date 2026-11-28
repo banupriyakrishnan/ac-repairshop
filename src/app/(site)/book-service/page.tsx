@@ -4,6 +4,7 @@ import { ClipboardList, Clock, IndianRupee, Phone } from "lucide-react";
 
 import { BookingForm } from "@/components/forms/booking-form";
 import { LeadForm } from "@/components/forms/lead-form";
+import { FormProof } from "@/components/shared/form-proof";
 import { Container } from "@/components/shared/container";
 import { CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { PageHeader } from "@/components/shared/page-header";
@@ -35,6 +36,8 @@ export default async function BookServicePage() {
         </div>
 
         <aside className="space-y-6">
+          {/* Real reviews beside the form (hidden until reviews exist) */}
+          <FormProof count={3} />
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold">{copy.book.preferTalk}</h2>
             <a href={telHref()} className="mt-3 flex items-center gap-2 text-2xl font-extrabold text-primary">
