@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { leadSchema, todayIST } from "./lead";
+import { leadDetailsSchema, leadSchema, todayIST } from "./lead";
 
 /** A valid quick-form lead; each test changes one thing. */
 const valid = {
@@ -58,7 +58,9 @@ describe("leadSchema", () => {
   it("rejects unknown area / service values (e.g. tampered requests)", () => {
     expect(errorsFor({ ...valid, area: "mumbai" }).area).toBeDefined();
     expect(errorsFor({ ...valid, service: "free-ac" }).service).toBeDefined();
-    expect(errorsFor({ ...valid, area: "" }).area).toBeDefined();
+    // area is optional (asked in step 2), but if given it must be a known value
+    expect(errorsFor({ ...valid, area: "" }).area).toBeUndefined();
+    expect(errorsFor({ ...valid, area: undefined }).area).toBeUndefined();
   });
 
   it("allows empty optional email but rejects a bad one", () => {
@@ -78,5 +80,28 @@ describe("leadSchema", () => {
 
   it("rejects an unknown source", () => {
     expect(errorsFor({ ...valid, source: "hacker" }).source).toBeDefined();
+  });
+
+  it("accepts step 1 with only name, mobile and service", () => {
+    expect(leadSchema.safeParse({ ...valid, area: undefined }).success).toBe(true);
+  });
+
+  it("caps tracking field lengths", () => {
+    expect(leadSchema.safeParse({ ...valid, tracking: { utm_source: "google", page: "/" } }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...valid, tracking: { utm_source: "x".repeat(101) } }).success).toBe(false);
+  });
+});
+
+const step2 = { leadCode: "SSC-20261128-1234", token: "t", name: "Ramesh", service: "ac-gas-filling" };
+
+describe("leadDetailsSchema (step 2)", () => {
+  it("accepts a known booking ID with optional area / time", () => {
+    expect(leadDetailsSchema.safeParse({ ...step2, area: "tambaram", preferredTime: "morning" }).success).toBe(true);
+    expect(leadDetailsSchema.safeParse({ ...step2, area: "", preferredTime: "" }).success).toBe(true);
+  });
+
+  it("rejects a malformed booking ID or unknown area", () => {
+    expect(leadDetailsSchema.safeParse({ ...step2, leadCode: "1; DROP", area: "tambaram" }).success).toBe(false);
+    expect(leadDetailsSchema.safeParse({ ...step2, area: "mumbai" }).success).toBe(false);
   });
 });

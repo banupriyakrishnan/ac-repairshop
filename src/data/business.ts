@@ -43,6 +43,11 @@ export const business = {
     detail: "Monday to Saturday",
   },
 
+  // Promise on the thank-you page: "We'll call you within X minutes".
+  // TODO(client): set a number the team can REALLY keep (e.g. 15). While null the
+  // page says "We'll call you back shortly" instead of inventing a time.
+  callbackMinutes: null as number | null,
+
   // TODO(confirm): still ₹99?
   inspectionCharge: 99,
 

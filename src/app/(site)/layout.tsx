@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { EnquiryPopup } from "@/components/forms/enquiry-popup";
+import { FirstTouch } from "@/components/layout/first-touch";
 import { FloatingActions, FloatingActionsFallback, MobileBarSpacer } from "@/components/layout/floating-actions";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -13,6 +14,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
+      {/* Remembers UTM / gclid / landing page for lead attribution */}
+      <FirstTouch />
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />
@@ -22,7 +25,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <Suspense fallback={<FloatingActionsFallback />}>
         <FloatingActions />
       </Suspense>
-      {/* Suspense: the popup reads the URL (usePathname) — see Phase 4 notes */}
+      {/* Suspense: the pop-up reads the URL (usePathname) */}
       <Suspense>
         <EnquiryPopup />
       </Suspense>

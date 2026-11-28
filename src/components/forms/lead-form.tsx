@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, PhoneCall, Send, ShieldCheck } from "lucide-react";
@@ -11,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { copy } from "@/data/copy";
+import { getTracking, markLeadSubmitted } from "@/lib/tracking";
 import {
   acTypeOptions,
   areaOptions,
@@ -23,21 +25,36 @@ import {
 } from "@/lib/validations/lead";
 import { cn } from "@/lib/utils";
 import { FormField, fieldClass } from "./form-field";
-import { LeadSuccess } from "./lead-success";
+import { LeadDetailsStep, type SavedLead } from "./lead-details-step";
 
 type Variant = "quick" | "full";
 
 type Props = {
-  variant?: Variant; // quick = 4 fields (hero/popup), full = all fields (booking page)
-  source: LeadInput["source"]; // which form the lead came from (shown in admin)
+  /** quick = 3 fields (name, mobile, service) + optional step 2; full = everything (booking page) */
+  variant?: Variant;
+  source: LeadInput["source"]; // which form the lead came from
   defaultService?: string;
   defaultArea?: string;
-  onSuccess?: () => void;
+  /** Called right before going to /thank-you (e.g. to close a pop-up). */
+  onComplete?: () => void;
 };
 
-export function LeadForm({ variant = "full", source, defaultService = "", defaultArea = "", onSuccess }: Props) {
-  const [result, setResult] = useState<{ leadCode: string; name: string } | null>(null);
+export const thankYouHref = (leadCode: string) => `/thank-you?ref=${encodeURIComponent(leadCode)}`;
+
+/**
+ * Lead form.
+ *  Step 1 (quick): name + mobile + service → the lead is SAVED right away.
+ *  Step 2 (quick, optional): area + preferred time → added to the same lead.
+ *  Then → /thank-you.  The full booking form saves everything in one step.
+ *
+ * Safety nets: honeypot field, button disabled + re-entry guard while sending
+ * ("Sending…"), inline errors that keep everything the visitor typed.
+ */
+export function LeadForm({ variant = "full", source, defaultService = "", defaultArea = "", onComplete }: Props) {
+  const router = useRouter();
+  const [saved, setSaved] = useState<SavedLead | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const sending = useRef(false); // blocks a 2nd submit even before React re-renders (fast double-tap)
 
   // useForm<what the inputs hold, context, clean output after Zod>
   const form = useForm<LeadInput, unknown, LeadData>({
@@ -61,34 +78,45 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
     register,
     control,
     handleSubmit,
-    reset,
     setError,
     formState: { errors, isSubmitting },
   } = form;
 
+  function finish(leadCode: string) {
+    onComplete?.();
+    router.push(thankYouHref(leadCode));
+  }
+
   // Only runs if the browser-side Zod validation passed.
   async function onSubmit(values: LeadData) {
+    if (sending.current) return;
+    sending.current = true;
     setServerError(null);
     try {
-      const res = await submitLead(values); // ← calls the Server Action (POST to our server)
+      const res = await submitLead({ ...values, tracking: getTracking() }); // ← Server Action (POST)
       if (res.ok) {
-        setResult({ leadCode: res.leadCode, name: values.name.split(" ")[0] });
-        reset();
-        onSuccess?.();
+        markLeadSubmitted();
+        if (variant === "quick") {
+          setSaved({ leadCode: res.leadCode, token: res.token, name: values.name, service: values.service });
+        } else {
+          finish(res.leadCode);
+        }
         return;
       }
-      // Server-side validation failed: show its messages on the right fields.
+      // Server-side validation failed: show its messages on the right fields (typed values stay).
       for (const [field, messages] of Object.entries(res.fieldErrors ?? {})) {
         if (messages?.[0]) setError(field as keyof LeadInput, { message: messages[0] });
       }
       setServerError(res.message);
     } catch {
       setServerError(copy.form.genericError);
+    } finally {
+      sending.current = false;
     }
   }
 
-  if (result) {
-    return <LeadSuccess leadCode={result.leadCode} name={result.name} onReset={() => setResult(null)} />;
+  if (saved) {
+    return <LeadDetailsStep lead={saved} idPrefix={source} onDone={() => finish(saved.leadCode)} />;
   }
 
   const isFull = variant === "full";
@@ -100,7 +128,7 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
   const id = (name: string) => `${source}-${name}`; // unique ids even with 2 forms on one page
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
+    <form onSubmit={(e) => handleSubmit(onSubmit)(e)} noValidate className="grid gap-4">
       <div className={cn("grid gap-4", isFull && "sm:grid-cols-2")}>
         <FormField id={id("name")} label={copy.form.name} error={err("name")}>
           <Input id={id("name")} autoComplete="name" placeholder={copy.form.namePlaceholder} className={fieldClass} {...a11y("name")} {...register("name")} />
@@ -112,6 +140,9 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
             type="tel"
             inputMode="tel"
             autoComplete="tel"
+            // digits, spaces, + and - only; the server normalises "+91 98765-43210" → "9876543210"
+            pattern="[0-9+\s\-]{10,16}"
+            maxLength={16}
             placeholder={copy.form.phonePlaceholder}
             className={fieldClass}
             {...a11y("phone")}
@@ -126,27 +157,6 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
         )}
 
         {/* shadcn Select isn't a native <select>, so we connect it with <Controller> */}
-        <FormField id={id("area")} label={copy.form.area} error={err("area")}>
-          <Controller
-            control={control}
-            name="area"
-            render={({ field }) => (
-              <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id={id("area")} className={fieldClass} onBlur={field.onBlur} {...a11y("area")}>
-                  <SelectValue placeholder={copy.form.areaPlaceholder} />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  {areaOptions.map((o) => (
-                    <SelectItem key={o.value} value={o.value}>
-                      {o.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-        </FormField>
-
         <FormField id={id("service")} label={copy.form.service} error={err("service")}>
           <Controller
             control={control}
@@ -170,6 +180,27 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
 
         {isFull && (
           <>
+            <FormField id={id("area")} label={copy.form.area} optional error={err("area")}>
+              <Controller
+                control={control}
+                name="area"
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger id={id("area")} className={fieldClass} onBlur={field.onBlur} {...a11y("area")}>
+                      <SelectValue placeholder={copy.form.areaPlaceholder} />
+                    </SelectTrigger>
+                    <SelectContent position="popper">
+                      {areaOptions.map((o) => (
+                        <SelectItem key={o.value} value={o.value}>
+                          {o.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            </FormField>
+
             <FormField id={id("acType")} label={copy.form.acType} optional error={err("acType")}>
               <Controller
                 control={control}
@@ -203,7 +234,7 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
               />
             </FormField>
 
-            <FormField id={id("preferredTime")} label={copy.form.preferredTime} optional error={err("preferredTime")} className="sm:col-span-2">
+            <FormField id={id("preferredTime")} label={copy.form.preferredTime} optional error={err("preferredTime")}>
               <Controller
                 control={control}
                 name="preferredTime"
@@ -250,7 +281,7 @@ export function LeadForm({ variant = "full", source, defaultService = "", defaul
         </p>
       )}
 
-      <Button type="submit" variant="cta" size="xl" className="mt-1 w-full" disabled={isSubmitting}>
+      <Button type="submit" variant="cta" size="xl" className="mt-1 w-full" disabled={isSubmitting} aria-busy={isSubmitting}>
         {isSubmitting ? (
           <>
             <LoaderCircle className="animate-spin" /> {copy.form.sending}

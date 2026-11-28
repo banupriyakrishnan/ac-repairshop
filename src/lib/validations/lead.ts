@@ -37,7 +37,8 @@ export const timeSlotOptions = [
   { value: "any", label: "Any time" },
 ]; // TODO(confirm): match the client's real working hours
 
-export const leadSources = ["hero", "booking", "popup", "contact"] as const;
+/** Which form a lead came from ("exit-intent" = desktop exit pop-up, "lp-ac-repair" = Phase 6 landing page). */
+export const leadSources = ["hero", "booking", "popup", "exit-intent", "contact", "lp-ac-repair"] as const;
 
 const valuesOf = (opts: { value: string }[]) => opts.map((o) => o.value);
 
@@ -64,6 +65,24 @@ const phoneSchema = z
   .transform((v) => v.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, ""))
   .pipe(z.string().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number"));
 
+/* ---------- Tracking (page, UTM params, A/B variant) ---------- */
+
+const short = (max: number) => z.string().trim().max(max).optional();
+
+export const trackingSchema = z.object({
+  page: short(200), // path the form was submitted on, e.g. "/services/ac-gas-filling"
+  landingPage: short(200), // first page of the visit
+  referrer: short(300),
+  utm_source: short(100),
+  utm_medium: short(100),
+  utm_campaign: short(150),
+  utm_term: short(150),
+  utm_content: short(150),
+  gclid: short(200), // Google Ads click ID
+  variant: short(20), // A/B test variant (Phase 6), e.g. "a" | "b"
+});
+export type Tracking = z.infer<typeof trackingSchema>;
+
 /* ---------- The schema ---------- */
 
 export const leadSchema = z.object({
@@ -84,7 +103,11 @@ export const leadSchema = z.object({
     .refine((v) => v === "" || z.email().safeParse(v).success, "Enter a valid email address")
     .optional(),
 
-  area: z.string().refine((v) => valuesOf(areaOptions).includes(v), "Please select your area"),
+  // Optional since Phase 3: the quick form asks for it in step 2 (after the lead is saved).
+  area: z
+    .string()
+    .refine((v) => v === "" || valuesOf(areaOptions).includes(v), "Please select your area")
+    .optional(),
 
   service: z.string().refine((v) => valuesOf(serviceOptions).includes(v), "Please select a service"),
 
@@ -112,9 +135,28 @@ export const leadSchema = z.object({
 
   /** Honeypot: hidden from humans. Bots fill every field, so a value here = spam. */
   company: z.string().optional(),
+
+  /** Where the lead came from (filled in by the browser, not typed by the visitor). */
+  tracking: z.lazy(() => trackingSchema).optional(),
 });
 
 /** What the form holds while typing (before transforms). */
 export type LeadInput = z.input<typeof leadSchema>;
 /** Clean data after validation (e.g. phone normalised). */
 export type LeadData = z.output<typeof leadSchema>;
+
+/* ---------- Step 2 of the quick form (optional extra details) ---------- */
+
+export const leadCodeSchema = z.string().regex(/^SSC-\d{8}-\d{4}$/, "Invalid booking ID");
+
+export const leadDetailsSchema = z.object({
+  leadCode: leadCodeSchema,
+  token: z.string().max(64), // HMAC returned by step 1 (proves it's the same visitor)
+  name: leadSchema.shape.name, // only used to thread the follow-up email
+  service: leadSchema.shape.service,
+  area: leadSchema.shape.area,
+  preferredTime: leadSchema.shape.preferredTime,
+  company: z.string().optional(), // honeypot again
+});
+export type LeadDetailsInput = z.input<typeof leadDetailsSchema>;
+export type LeadDetails = z.output<typeof leadDetailsSchema>;

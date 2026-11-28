@@ -375,11 +375,40 @@ export const copy = {
     text: "Leave your number — we'll call you to sort out your AC.",
   },
 
-  success: {
-    thanks: (name: string) => `Thank you, ${name}!`,
-    received: "We've got your request. Our team will call you shortly to confirm the visit.",
+  /** Desktop exit-intent pop-up: a useful reason to stay, not a nag. */
+  exitIntent: {
+    title: "Before you go: know your repair cost first",
+    text: `Leave your number and we'll call you back. Our technician checks your AC (${fee}) and tells you the exact cost before any work starts.`,
+    close: "No thanks",
+  },
+
+  /** Step 2 of the quick form (the lead is already saved at this point). */
+  step2: {
+    saved: (firstName: string) => `Thanks ${firstName}, your request is saved!`,
+    helps: "Two optional details help the technician plan the visit:",
+    send: "Send Details",
+    skip: "Skip, just call me",
+  },
+
+  thankYou: {
+    metaTitle: "Thank you",
+    title: "Thank you, your request is in!",
+    /** Uses business.callbackMinutes when the client confirms it; until then a promise we can keep. */
+    expectation: (minutes: number | null) =>
+      minutes
+        ? `We'll call you within ${minutes} minutes (${business.hours.detail}) to fix a visit time.`
+        : "We'll call you back shortly to fix a visit time.",
+    hoursNote: `Working days: ${business.hours.detail}.`,
     bookingId: "Your booking ID",
-    urgent: "Need it urgently? Reach us right away:",
-    another: "Submit another request",
+    bookingIdHint: "Keep it handy: just say it on the call or WhatsApp.",
+    nextTitle: "What happens next",
+    next: [
+      "We call you to fix a date and time that suits you.",
+      `The technician visits and checks your AC (${fee} inspection).`,
+      "You hear the exact cost before any work starts, and you decide.",
+    ],
+    urgent: "Can't wait? Reach us right now:",
+    whatsapp: (code: string) => `Hi ${business.name}, my booking ID is ${code}. Please confirm my AC service visit.`,
+    home: "Back to the homepage",
   },
 };
