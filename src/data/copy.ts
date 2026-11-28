@@ -137,8 +137,8 @@ export const copy = {
   },
 
   quickEnquiry: {
-    title: "Get a Free Call Back",
-    text: "Leave your number. We'll call you back to fix a visit time.",
+    title: "Talk to us first, then decide",
+    text: "Leave your number and we'll call you back. Nothing is booked until you agree a time.",
   },
 
   /** Trust bar under the hero. The figures themselves live in src/data/trust.ts. */
@@ -150,40 +150,59 @@ export const copy = {
 
   servicesSection: {
     eyebrow: "Our Services",
-    title: "Complete AC care, from installation to repair",
-    description: "Whatever's wrong with your AC, our technician can check it at your place and fix it.",
+    title: "Find your AC problem and see what it costs",
+    description: "Each service shows what's included and a typical price range, so you know before anyone comes.",
     viewAll: (count: number) => `See all ${count} services`,
   },
 
   why: {
     eyebrow: "Why Choose Us",
-    title: `Why customers call ${business.shortName}`,
-    description: "Honest, no-fuss AC service from a team just down the road.",
+    title: "No surprise bills. No guesswork.",
+    description: "Here's what you can expect from the moment you call.",
+    // Features rewritten as what YOU get. Drafts + critique: docs/copy/phase-5-workshop.md
     reasons: [
-      { title: "Trained technicians", text: "Experienced with both home and commercial AC units." },
-      { title: "Price explained first", text: `${fee} inspection visit. You hear the repair cost before any work begins.` },
-      { title: "Local & nearby", text: `Based in Chitlapakkam, serving ${areas.length} areas across South Chennai.` },
-      { title: "All-in-one service", text: "Installation, servicing, gas filling, PCB, compressor and more — one team." },
-      { title: "Multi-brand service", text: `${business.brands.join(", ")} and other major AC brands.` },
-      { title: "Easy booking", text: "Call, WhatsApp or book online — whichever is easiest for you." },
+      {
+        title: "The real fault, not a guess",
+        text: "Our technicians work on home and commercial ACs, so they look for the cause, not just the symptom.",
+      },
+      {
+        title: "You know the exact cost before we touch your AC",
+        text: `${fee} inspection visit. The technician tells you the repair cost, and no work starts until you say yes.`,
+      },
+      {
+        title: "A team from your side of Chennai",
+        text: `Based in Chitlapakkam and covering ${areas.length} South Chennai areas, not someone sent from across the city.`,
+      },
+      {
+        title: "One number for every AC problem",
+        text: "Cleaning, gas, PCB, compressor or a new installation: you don't need a different person for each job.",
+      },
+      {
+        title: "Whatever brand you own",
+        text: `${business.brands.join(", ")} and other major brands.`,
+      },
+      {
+        title: "Book the way you like",
+        text: "Call, WhatsApp, or a 3-field form. We call you back to fix a time that suits you.",
+      },
     ],
   },
 
   how: {
     eyebrow: "How It Works",
-    title: "Cool air again in 4 simple steps",
+    title: "What happens after you book",
     steps: [
-      { title: "Book", text: "Call, WhatsApp or fill in the booking form with your AC problem." },
-      { title: "Confirm", text: "We call you back to fix a date and time that suits you." },
-      { title: "Inspect", text: `Our technician visits, checks your AC (${fee}) and explains the cost.` },
-      { title: "Fix", text: "Once you say yes, we repair or service your AC and test the cooling." },
+      { title: "You tell us the problem", text: "Call, WhatsApp or the 3-field form." },
+      { title: "We call you back", text: `To fix a day and time that suits you (${business.hours.label}).` },
+      { title: `${fee} check at your place`, text: "The technician finds the fault and tells you the exact cost." },
+      { title: "You decide, then we fix it", text: "Only after your yes. Then we test the cooling with you." },
     ],
   },
 
   areasSection: {
     eyebrow: "Service Areas",
-    title: "Doorstep AC service near you",
-    description: "We cover these areas in South Chennai. Live close by? Give us a call to check.",
+    title: "Do we come to your area?",
+    description: `Our technicians visit homes, shops and offices across these ${areas.length} South Chennai areas. Live nearby? Call to check.`,
     chip: (area: string) => `AC Service in ${area}`,
     notListed: "Don't see your area?",
     notListedCta: "Call us to check",
@@ -204,25 +223,30 @@ export const copy = {
   },
 
   ctaBand: {
-    title: "AC stopped cooling? Don't wait.",
-    text: `Book a ${fee} inspection now. The technician tells you the exact cost before any work starts.`,
+    title: "Stop guessing what's wrong with your AC",
+    text: `For ${fee}, a technician checks it at your place and tells you the exact cost before any work starts.`,
+  },
+
+  /** Seasonal offer strip (src/data/offer.ts): states the real end date, no countdown. */
+  offer: {
+    ends: (date: string) => `Ends ${date}.`,
   },
 
   /** Last CTA on the homepage, after the FAQ. */
   finalCta: {
-    title: "Ready for cool air again?",
-    text: `${fee} doorstep inspection · Cost told before any work · Mon – Sat`,
+    title: "Still unsure? Ask before you book",
+    text: `Call or WhatsApp with your AC problem; asking costs nothing. Or book your ${fee} inspection now.`,
   },
 
   faqSection: {
     eyebrow: "FAQ",
-    title: "Frequently asked questions",
-    description: "Can't find your answer? Call or WhatsApp us — we're happy to help.",
+    title: "Straight answers before you book",
+    description: "Price, gas filling, brands, areas. Can't find your question? Call or WhatsApp us.",
   },
 
   contactSection: {
     eyebrow: "Contact Us",
-    title: "Get in touch",
+    title: "Reach us the way you like",
     phone: "Phone",
     email: "Email",
     address: "Address",

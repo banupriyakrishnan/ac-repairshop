@@ -7,7 +7,7 @@ import { Container } from "@/components/shared/container";
 import { BookButton, CallButton, WhatsAppButton } from "@/components/shared/cta-buttons";
 import { CtaBand } from "@/components/shared/cta-band";
 import { EmergencyLine } from "@/components/shared/emergency-line";
-import { FaqList } from "@/components/shared/faq-list";
+import { FaqJsonLd, FaqList } from "@/components/shared/faq-list";
 import { PageHeader } from "@/components/shared/page-header";
 import { ServiceCard } from "@/components/shared/service-card";
 import { business, formatPhone, telHref } from "@/data/business";
@@ -161,6 +161,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             <h2 className="text-2xl font-bold sm:text-3xl">{copy.serviceDetail.faqTitle}</h2>
             <div className="mt-4 rounded-2xl border border-border bg-white px-6">
               <FaqList faqs={detail.faqs} />
+              <FaqJsonLd faqs={detail.faqs} />
             </div>
           </section>
 

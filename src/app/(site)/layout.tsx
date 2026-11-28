@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { EnquiryPopup } from "@/components/forms/enquiry-popup";
 import { FirstTouch } from "@/components/layout/first-touch";
+import { OfferBanner } from "@/components/layout/offer-banner";
 import { FloatingActions, FloatingActionsFallback, MobileBarSpacer } from "@/components/layout/floating-actions";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -16,6 +17,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
     <>
       {/* Remembers UTM / gclid / landing page for lead attribution */}
       <FirstTouch />
+      {/* Real seasonal offer with an end date (renders nothing when none is running) */}
+      <OfferBanner />
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />

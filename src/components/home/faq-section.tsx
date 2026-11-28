@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/container";
 import { BookButton, WhatsAppButton } from "@/components/shared/cta-buttons";
-import { FaqList } from "@/components/shared/faq-list";
+import { FaqJsonLd, FaqList } from "@/components/shared/faq-list";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { homeFaqs } from "@/data/faqs";
 import { copy } from "@/data/copy";
@@ -24,6 +24,7 @@ export function FaqSection() {
         </div>
         <div className="rounded-2xl border border-border bg-white px-6 shadow-sm">
           <FaqList faqs={homeFaqs} />
+          <FaqJsonLd faqs={homeFaqs} />
         </div>
       </Container>
     </section>
