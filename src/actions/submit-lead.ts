@@ -7,7 +7,9 @@
 
 import { z } from "zod";
 
+import { copy } from "@/data/copy";
 import { generateLeadCode } from "@/lib/lead-code";
+import { emailLead } from "@/lib/notify-lead";
 import { leadSchema } from "@/lib/validations/lead";
 
 export type SubmitLeadResult =
@@ -31,13 +33,17 @@ export async function submitLead(input: unknown): Promise<SubmitLeadResult> {
     return { ok: true, leadCode: generateLeadCode() };
   }
 
-  // 3. PHASE 9: duplicate/spam check + save to database (SQLite / Turso).
-  // 4. PHASE 11: email notification to the business owner.
+  // 3. Deliver the lead to the business. If delivery fails we must NOT show
+  //    "Thank you" — the customer would wait for a call that never comes.
+  //    Instead they see an error with our phone number, and their typed values stay.
   const leadCode = generateLeadCode();
-  console.log("[submitLead] valid lead received (not saved yet — Phase 9):", {
-    leadCode,
-    ...lead,
-  });
+  try {
+    await emailLead(lead, leadCode);
+  } catch (err) {
+    // Lead details go to the server log (Vercel → Logs) so they can still be recovered.
+    console.error("[submitLead] lead NOT delivered:", err, { leadCode, ...lead });
+    return { ok: false, message: copy.form.genericError };
+  }
 
   return { ok: true, leadCode };
 }
