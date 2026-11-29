@@ -16,8 +16,9 @@ export const heroPhoto: {
   width: number;
   height: number;
 } = {
-  src: null, // TODO(client): real technician / job photo
-  alt: "Sri Sai Cooling technician servicing a split AC at a home in Chromepet",
-  width: 1600,
-  height: 900,
+  // TODO(client): stock photo (Pexels, José Andrés Pacheco Cortes) — swap for a real job photo
+  src: "/pexels-jose-andres-pacheco-cortes-3641213-5463575.jpg",
+  alt: "Technician checking refrigerant pressure on an outdoor AC unit with a gauge manifold",
+  width: 5293,
+  height: 3760,
 };
